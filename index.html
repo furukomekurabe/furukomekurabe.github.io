@@ -87,6 +87,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:30px 16px;bor
       <button class="chip on" data-w="0">すべて</button>
       <button class="chip" data-w="5">5kg</button>
       <button class="chip" data-w="10">10kg</button>
+      <button class="chip" data-w="15">15kg</button>
       <button class="chip" data-w="20">20kg</button>
     </div>
     <div class="filters" id="kindFilters">
@@ -179,7 +180,7 @@ function loadItems(){
     document.getElementById("list").innerHTML='<p class="note">データを読み込めませんでした。</p>';
   });
 }
-function price(i){return i[state.portal].price}
+function price(i){var d=i[state.portal];return d.link?d.price:null}
 function perKg(i){return price(i)/i.kg}
 function realPerKg(i){return (price(i)-2000)/i.kg}
 function per10k(i){return i.kg/price(i)*10000}
@@ -227,7 +228,7 @@ function render(){
   var maxPerKg=Math.max.apply(null,pricedItems().map(perKg));
   document.getElementById("list").innerHTML=list.map(function(i,idx){
     var go=Math.round(i.kg/0.15);
-    var entries=PORTALS.filter(function(p){return i[p.key].price}).map(function(p){return {key:p.key,label:p.label,price:i[p.key].price}}).sort(function(a,b){return a.price-b.price});
+    var entries=PORTALS.filter(function(p){return i[p.key].price&&i[p.key].link}).map(function(p){return {key:p.key,label:p.label,price:i[p.key].price}}).sort(function(a,b){return a.price-b.price});
     var min=entries[0],cur=price(i);
     var note=entries.length<2?"":(cur===min.price
       ?'この品は'+min.label+'が'+entries.length+'サイトで一番安い'
