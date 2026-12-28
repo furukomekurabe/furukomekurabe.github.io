@@ -6,6 +6,14 @@
 <meta name="google-site-verification" content="1Pog7cXKhwpMhFLozCdC8lS9cl2Bafd87oNSNDJ85L4">
 <title>こめくらべ｜ふるさと納税 お米の重さと寄付額 比較ランキング</title>
 <meta name="description" content="ふるさと納税のお米専門比較サイト。還元率ではなく「重さと寄付額」で比べます。1kg単価・実質単価・寄付1万円あたりの量でランキング。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="こめくらべ">
+<meta property="og:title" content="こめくらべ｜ふるさと納税 お米の重さと寄付額 比較ランキング">
+<meta property="og:description" content="ふるさと納税のお米専門比較サイト。還元率ではなく「重さと寄付額」で比べます。1kg単価・実質単価・寄付1万円あたりの量でランキング。">
+<meta property="og:url" content="https://furukomekurabe.github.io/">
+<meta property="og:image" content="https://furukomekurabe.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--bg:#faf6ee;--card:#fff;--ink:#2b2620;--muted:#7a7264;--accent:#c0392b;--green:#3e7c4f;--gold:#b8860b;--line:#e8e0d0}
 *{box-sizing:border-box}
@@ -44,6 +52,9 @@ select,input[type=search]{padding:6px 10px;border:1px solid var(--line);border-r
 .bar{height:6px;background:#f0e8d8;border-radius:3px;margin-top:6px}
 .bar i{display:block;height:100%;background:var(--green);border-radius:3px}
 a.btn{display:inline-block;background:var(--green);color:#fff;text-decoration:none;border-radius:8px;padding:5px 14px;font-size:13px;font-weight:700;margin-top:6px}
+a.btn.sub{background:#fff;color:var(--ink);border:1px solid var(--line);font-weight:400}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+.portal-note{color:var(--green);font-weight:700}
 .note{font-size:13px;color:var(--muted)}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left}
@@ -61,12 +72,17 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:30px 16px;bor
   <span class="pr">PR：本ページにはアフィリエイト広告が含まれます</span>
   <h1>2026年｜ふるさと納税 お米の重さと寄付額 比較ランキング</h1>
   <p class="updated">最終確認：2026年12月28日（価格・受付状況は変動します）</p>
-  <p class="lead">同じ10kgのお米でも、寄付額は10,000円から21,000円まで差があります。このサイトでは市販価格との還元率ではなく、<b>重さと寄付額だけ</b>で比べます。物差しは1kg単価、実質単価（自己負担2,000円を引いた単価）、寄付1万円あたりの量です。</p>
+  <p class="lead">同じお米でも、ポータルサイトによって寄付額が違うことがあります。楽天・ふるなび・さとふるの価格を切り替えて比べられます。このサイトでは市販価格との還元率ではなく、<b>重さと寄付額だけ</b>で比べます。物差しは1kg単価、実質単価（自己負担2,000円を引いた単価）、寄付1万円あたりの量です。</p>
 
   <div class="stats" id="stats"></div>
 
   <section class="card" id="ranking">
     <h2>ランキング</h2>
+    <div class="filters" id="portalFilters">
+      <button class="chip on" data-portal="rakuten">楽天の価格で並べる</button>
+      <button class="chip" data-portal="furunavi">ふるなびの価格で並べる</button>
+      <button class="chip" data-portal="satofull">さとふるの価格で並べる</button>
+    </div>
     <div class="filters" id="weightFilters">
       <button class="chip on" data-w="0">すべて</button>
       <button class="chip" data-w="5">5kg</button>
@@ -79,6 +95,11 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:30px 16px;bor
       <button class="chip" data-k="訳あり・ブレンド">訳あり・ブレンド</button>
       <button class="chip" data-k="無洗米">無洗米</button>
       <button class="chip" data-k="食べ比べ">食べ比べ</button>
+    </div>
+    <div class="filters" id="deliveryFilters">
+      <button class="chip on" data-d="">単発・定期便すべて</button>
+      <button class="chip" data-d="単発">単発便</button>
+      <button class="chip" data-d="定期便">定期便</button>
     </div>
     <div class="filters">
       <label>物差し
@@ -93,7 +114,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:30px 16px;bor
       <input type="search" id="q" placeholder="品種・自治体で検索">
     </div>
     <div id="list"></div>
-    <p class="note">※画像はイメージです。返礼品の写真は各ポータルサイトの商品ページでご確認ください。パックご飯と定期便は対象外です。</p>
+    <p class="note">※画像はイメージです。返礼品の写真は各ポータルサイトの商品ページでご確認ください。パックご飯は対象外です。定期便は総量と寄付額で比べています。</p>
   </section>
 
   <section class="card" id="howto">
@@ -112,13 +133,19 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:30px 16px;bor
     <h2>このサイトについて</h2>
     <p>「こめくらべ」は、ふるさと納税の返礼品のうちお米だけを、重さと寄付額で比較する個人運営のサイトです。</p>
     <p class="note">データ出典：ふるなび「白米の人気返礼品ランキング」（2026年12月24日時点）19品、および2026年12月1日確認の2品。寄付額・内容量・受付状況は変動するため、寄付前に必ず各ポータルサイトの商品ページで最新情報をご確認ください。本サイトのリンク経由で寄付が行われた場合、運営者に報酬が発生することがあります。</p>
+    <h3>運営者情報</h3>
+    <p>運営者：こめくらべ管理人<br>
+    問い合わせ先：<a href="mailto:komekurabe@gmail.com">komekurabe@gmail.com</a><br>
+    サイト開設：2026年12月</p>
+    <p class="note">掲載内容の誤りや、返礼品の掲載希望・削除希望がありましたら、上記メールアドレスまでご連絡ください。寄付手続きや返礼品の発送に関するお問い合わせは、各ポータルサイト・自治体へお願いいたします。</p>
   </section>
 </main>
 <footer>こめくらべ｜ふるさと納税のお米比較<br>掲載情報の正確性には努めていますが、最終確認は各ポータルサイトでお願いします。</footer>
 
 <script>
-// データは items.csv で管理（品名,自治体,種類,寄付額,重さkg,袋構成,リンク,確認日）
+// データは items.csv で管理（品名,自治体,種類,重さkg,袋構成,楽天寄付額,楽天リンク,ふるなび寄付額,ふるなびリンク,さとふる寄付額,さとふるリンク,確認日）
 var items = [];
+var PORTALS=[{key:"rakuten",label:"楽天"},{key:"furunavi",label:"ふるなび"},{key:"satofull",label:"さとふる"}];
 function parseCSV(text){
   var rows=[],row=[],cur="",q=false;
   text=text.replace(/^\uFEFF/,"");
@@ -141,39 +168,52 @@ function loadItems(){
   fetch("items.csv").then(function(r){return r.text()}).then(function(text){
     var rows=parseCSV(text);
     items=rows.slice(1).filter(function(r){return r[0]}).map(function(r){
-      return {name:r[0],city:r[1],kind:r[2],donation:Number(r[3]),kg:Number(r[4]),bags:r[5]||"",link:r[6]||"",checked:r[7]||""};
+      return {name:r[0],city:r[1],kind:r[2],kg:Number(r[3]),delivery:r[4]||"単発",bags:r[5]||"",
+        rakuten:{price:r[6]?Number(r[6]):null,link:r[7]||""},
+        furunavi:{price:r[8]?Number(r[8]):null,link:r[9]||""},
+        satofull:{price:r[10]?Number(r[10]):null,link:r[11]||""},
+        checked:r[12]||""};
     });
     renderStats();render();
   }).catch(function(){
     document.getElementById("list").innerHTML='<p class="note">データを読み込めませんでした。</p>';
   });
 }
-function perKg(i){return i.donation/i.kg}
-function realPerKg(i){return (i.donation-2000)/i.kg}
-function per10k(i){return i.kg/i.donation*10000}
+function price(i){return i[state.portal].price}
+function perKg(i){return price(i)/i.kg}
+function realPerKg(i){return (price(i)-2000)/i.kg}
+function per10k(i){return i.kg/price(i)*10000}
 function fmt(n){return Math.round(n).toLocaleString("ja-JP")}
-var state={w:0,k:"",metric:"perKg",q:""};
+var params=new URLSearchParams(location.search);
+var state={w:0,k:"",delivery:"",metric:"perKg",q:"",portal:["rakuten","furunavi","satofull"].indexOf(params.get("portal"))>=0?params.get("portal"):"rakuten"};
 var metricLabel={perKg:"1kg単価",realPerKg:"実質単価",per10k:"1万円あたり",donation:"寄付額",kg:"重さ"};
+function portalLabel(key){return PORTALS.filter(function(p){return p.key===key})[0].label}
 function metricVal(i){
   if(state.metric==="perKg")return fmt(perKg(i))+"円/kg";
   if(state.metric==="realPerKg")return fmt(realPerKg(i))+"円/kg";
   if(state.metric==="per10k")return per10k(i).toFixed(1)+"kg";
-  if(state.metric==="donation")return fmt(i.donation)+"円";
+  if(state.metric==="donation")return fmt(price(i))+"円";
   return i.kg+"kg";
 }
+function pricedItems(){return items.filter(function(i){return price(i)})}
 function renderStats(){
-  var sorted=items.map(perKg).sort(function(a,b){return a-b});
+  var list=pricedItems();
+  var sorted=list.map(perKg).sort(function(a,b){return a-b});
   var median=sorted[Math.floor(sorted.length/2)];
   document.getElementById("stats").innerHTML=
-    '<div class="stat"><b>'+items.length+'品</b><small>掲載返礼品</small></div>'+
+    '<div class="stat"><b>'+list.length+'品</b><small>'+portalLabel(state.portal)+'で価格確認済み</small></div>'+
     '<div class="stat"><b>'+fmt(sorted[0])+'円/kg</b><small>最安の1kg単価</small></div>'+
     '<div class="stat"><b>'+fmt(median)+'円/kg</b><small>中央値</small></div>'+
     '<div class="stat"><b>'+fmt(sorted[sorted.length-1])+'円/kg</b><small>最高の1kg単価</small></div>';
 }
 function render(){
-  var list=items.filter(function(i){
+  document.querySelectorAll("#portalFilters .chip").forEach(function(b){
+    b.classList.toggle("on",b.dataset.portal===state.portal);
+  });
+  var list=pricedItems().filter(function(i){
     if(state.w&&i.kg!==state.w)return false;
     if(state.k&&i.kind!==state.k)return false;
+    if(state.delivery&&i.delivery!==state.delivery)return false;
     if(state.q&&(i.name+i.city).indexOf(state.q)<0)return false;
     return true;
   });
@@ -181,24 +221,40 @@ function render(){
     if(state.metric==="perKg")return perKg(a)-perKg(b);
     if(state.metric==="realPerKg")return realPerKg(a)-realPerKg(b);
     if(state.metric==="per10k")return per10k(b)-per10k(a);
-    if(state.metric==="donation")return a.donation-b.donation;
+    if(state.metric==="donation")return price(a)-price(b);
     return b.kg-a.kg;
   });
-  var maxPerKg=Math.max.apply(null,items.map(perKg));
+  var maxPerKg=Math.max.apply(null,pricedItems().map(perKg));
   document.getElementById("list").innerHTML=list.map(function(i,idx){
     var go=Math.round(i.kg/0.15);
-    var link=i.link?'<br><a class="btn" href="'+i.link+'" target="_blank" rel="nofollow sponsored noopener">商品ページで見る</a>':'<br><span class="note">商品ページリンク準備中</span>';
+    var entries=PORTALS.filter(function(p){return i[p.key].price}).map(function(p){return {key:p.key,label:p.label,price:i[p.key].price}}).sort(function(a,b){return a.price-b.price});
+    var min=entries[0],cur=price(i);
+    var note=entries.length<2?"":(cur===min.price
+      ?'この品は'+min.label+'が'+entries.length+'サイトで一番安い'
+      :min.label+'なら'+fmt(min.price)+'円（'+fmt(cur-min.price)+'円安い）');
+    var ordered=PORTALS.slice().sort(function(a,b){return (b.key===state.portal)-(a.key===state.portal)});
+    var buttons=ordered.map(function(p){
+      var d=i[p.key];
+      if(!d.link)return "";
+      var label=p.label+"で見る"+(d.price?" "+fmt(d.price)+"円":"");
+      return '<a class="btn'+(p.key===state.portal?" primary":" sub")+'" href="'+d.link+'" target="_blank" rel="nofollow sponsored noopener">'+label+'</a>';
+    }).join(" ");
     return '<div class="row"><div class="rank r'+(idx+1)+'">'+(idx+1)+'</div>'+
       '<div><div class="name">'+i.name+'</div>'+
-      '<div class="meta"><span class="tag">'+i.kind+'</span>'+i.city+'｜確認日 '+i.checked+'</div>'+
-      '<div class="nums">寄付額 '+fmt(i.donation)+'円｜'+i.kg+'kg'+(i.bags?'（'+i.bags+'）':'')+
+      '<div class="meta"><span class="tag">'+i.kind+'</span><span class="tag">'+i.delivery+'</span>'+i.city+'｜確認日 '+i.checked+(note?'｜<span class="portal-note">'+note+'</span>':'')+'</div>'+
+      '<div class="nums">'+portalLabel(state.portal)+'寄付額 '+fmt(cur)+'円｜'+i.kg+'kg'+(i.bags?'（'+i.bags+'）':'')+
       '｜1kg単価 '+fmt(perKg(i))+'円｜実質単価 '+fmt(realPerKg(i))+'円'+
-      '｜1万円あたり '+per10k(i).toFixed(1)+'kg｜約'+go+'合（1合あたり'+fmt(i.donation/go)+'円）</div>'+
-      link+'</div>'+
+      '｜1万円あたり '+per10k(i).toFixed(1)+'kg｜約'+go+'合（1合あたり'+fmt(cur/go)+'円）</div>'+
+      '<div class="btns">'+buttons+'</div></div>'+
       '<div class="big"><b>'+metricVal(i)+'</b><small>'+metricLabel[state.metric]+'</small>'+
       '<div class="bar"><i style="width:'+Math.round(perKg(i)/maxPerKg*100)+'%"></i></div></div></div>';
   }).join("")||'<p class="note">条件に合う返礼品がありません。</p>';
 }
+document.querySelectorAll("#portalFilters .chip").forEach(function(b){b.onclick=function(){
+  state.portal=b.dataset.portal;
+  var url=new URL(location.href);url.searchParams.set("portal",state.portal);history.replaceState(null,"",url);
+  renderStats();render();
+}});
 document.querySelectorAll("#weightFilters .chip").forEach(function(b){b.onclick=function(){
   document.querySelectorAll("#weightFilters .chip").forEach(function(x){x.classList.remove("on")});
   b.classList.add("on");state.w=Number(b.dataset.w);render();
@@ -206,6 +262,10 @@ document.querySelectorAll("#weightFilters .chip").forEach(function(b){b.onclick=
 document.querySelectorAll("#kindFilters .chip").forEach(function(b){b.onclick=function(){
   document.querySelectorAll("#kindFilters .chip").forEach(function(x){x.classList.remove("on")});
   b.classList.add("on");state.k=b.dataset.k;render();
+}});
+document.querySelectorAll("#deliveryFilters .chip").forEach(function(b){b.onclick=function(){
+  document.querySelectorAll("#deliveryFilters .chip").forEach(function(x){x.classList.remove("on")});
+  b.classList.add("on");state.delivery=b.dataset.d;render();
 }});
 document.getElementById("metric").onchange=function(e){state.metric=e.target.value;render()};
 document.getElementById("q").oninput=function(e){state.q=e.target.value.trim();render()};
