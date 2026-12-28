@@ -31,6 +31,7 @@ aside{padding:20px 0 60px;position:sticky;top:16px}
 .ad-slot{background:#fff;border:1px dashed var(--line);border-radius:12px;padding:16px;margin-bottom:16px;text-align:center;color:var(--muted);font-size:13px}
 .ad-slot .pr{display:block;font-size:11px;letter-spacing:.1em;margin-bottom:8px}
 @media(max-width:900px){.layout{grid-template-columns:1fr}aside{position:static;padding-top:0}}
+@media(min-width:901px){header{position:sticky;top:0;z-index:50}aside{top:96px}}
 .pr{display:inline-block;background:#f3e9d2;border:1px solid var(--line);border-radius:4px;padding:1px 8px;font-size:12px;color:var(--muted)}
 h1{font-size:26px;line-height:1.4;margin:10px 0 6px}
 .updated{color:var(--muted);font-size:13px}
@@ -304,6 +305,10 @@ function render(){
     if(state.metric==="rating")return (b.rating||0)-(a.rating||0)||(b.reviews||0)-(a.reviews||0);
     return b.kg-a.kg;
   });
+  var sig=JSON.stringify(state);
+  if(sig!==render._sig){render._sig=sig;render._limit=100;}
+  var total=list.length;
+  list=list.slice(0,render._limit||100);
   var maxPerKg=Math.max.apply(null,pricedItems().map(perKg));
   document.getElementById("list").innerHTML=list.map(function(i,idx){
     var go=Math.round(i.kg/0.15);
@@ -328,7 +333,9 @@ function render(){
       '<div class="btns">'+buttons+'</div></div>'+
       '<div class="big"><b>'+metricVal(i)+'</b><small>'+metricLabel[state.metric]+'</small>'+
       '<div class="bar"><i style="width:'+Math.round(perKg(i)/maxPerKg*100)+'%"></i></div></div></div>';
-  }).join("")||'<p class="note">条件に合う返礼品がありません。</p>';
+  }).join("")+(total>list.length?'<p class="note">上位'+list.length+'点を表示中（全'+total+'点）。絞り込みや検索で条件を変えると上位100点から表示し直します。</p><button class="chip" id="moreBtn">次の100点を表示</button>':total?'<p class="note">全'+total+'点を表示中</p>':'<p class="note">条件に合う返礼品がありません。</p>')||'<p class="note">条件に合う返礼品がありません。</p>';
+  var mb=document.getElementById("moreBtn");
+  if(mb)mb.onclick=function(){render._limit=(render._limit||100)+100;render();};
 }
 document.querySelectorAll("#portalFilters .chip").forEach(function(b){b.onclick=function(){
   state.portal=b.dataset.portal;
