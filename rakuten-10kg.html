@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ふるさと納税 米 10kg 比較ランキング（楽天）｜こめくらべ</title>
+<meta name="description" content="楽天で寄付できるお米を重さと寄付額で比べたランキングです。">
+<link rel="icon" href="favicon.svg">
+<style>
+body{font-family:sans-serif;margin:0;background:#faf7f0;color:#222}
+main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+.row{display:flex;gap:12px;background:#fff;border:1px solid #e5ddcf;border-radius:12px;padding:14px;margin-bottom:10px;align-items:center}
+.rank{font-weight:700;font-size:20px;width:34px;text-align:center}
+.name{font-weight:600}.meta{font-size:13px;color:#777}.nums{font-size:13px;margin-top:4px}
+.btn{display:inline-block;padding:7px 12px;border-radius:8px;text-decoration:none;font-size:13px;margin:6px 6px 0 0}
+.primary{background:#b5541e;color:#fff}.sub{background:#f0e9dc;color:#333}
+.note{font-size:13px;color:#777}.tip{background:#fff;border:1px solid #e5ddcf;border-radius:12px;padding:14px;margin:14px 0}
+</style></head><body><main>
+<p class="note"><a href="index.html">こめくらべ</a> ＞ 楽天 ＞ 米 10kg 比較ランキング</p>
+<h1>ふるさと納税 米 10kg 比較ランキング（楽天）</h1>
+<p class="note">楽天で寄付できるお米を重さと寄付額で比べたランキングです。 価格は各商品ページで確認した時点のものです。PRを含みます。</p>
+<div class="tip"><b>選び方のコツ</b><br>10kgは品数が一番多く、銘柄米から訳ありまで選択肢が豊富です。1kg単価だけでなく評価と産年も見て選びましょう。</div>
+<div id="list">読み込み中…</div>
+<p class="note">他の切り口：<a href="rakuten-20kg.html">米 20kg 安い順ランキング</a>｜<a href="rakuten-10000yen.html">寄付1万円で買えるお米</a>｜<a href="rakuten-musenmai.html">無洗米 比較ランキング</a>｜<a href="index.html">トップへ戻る</a></p>
+<p class="note">※画像はイメージです。返礼品の写真は各ポータルサイトの商品ページでご確認ください。</p>
+</main>
+<script>
+var PORTAL="rakuten",FILTER={"kg":10};
+var PORTALS=[{key:"rakuten",label:"楽天",price:6,link:7},{key:"furunavi",label:"ふるなび",price:8,link:9},{key:"satofull",label:"さとふる",price:10,link:11}];
+function parseCSV(t){var rows=[],row=[],cur="",q=false;for(var i=0;i<t.length;i++){var c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){cur+='"';i++}else q=false}else cur+=c}else if(c=='"')q=true;else if(c==","){row.push(cur);cur=""}else if(c=="\n"){row.push(cur);rows.push(row);row=[];cur=""}else if(c!="\r")cur+=c}if(cur!==""||row.length){row.push(cur);rows.push(row)}return rows}
+function fmt(n){return Math.round(n).toLocaleString("ja-JP")}
+fetch("items.csv").then(function(r){return r.text()}).then(function(text){
+ var rows=parseCSV(text).slice(1).filter(function(r){return r[0]});
+ var me=PORTALS.filter(function(p){return p.key===PORTAL})[0];
+ var list=rows.filter(function(r){
+   if(r[17]==="終了")return false;
+   if(!r[me.price]||!r[me.link])return false;
+   if(FILTER.kg&&Number(r[3])!==FILTER.kg)return false;
+   if(FILTER.maxPrice&&Number(r[me.price])>FILTER.maxPrice)return false;
+   if(FILTER.keyword&&r[0].indexOf(FILTER.keyword)<0&&r[2].indexOf(FILTER.keyword)<0)return false;
+   return true;
+ });
+ list.sort(function(a,b){return a[me.price]/a[3]-b[me.price]/b[3]});
+ document.getElementById("list").innerHTML=list.length?list.map(function(r,idx){
+   var price=Number(r[me.price]),kg=Number(r[3]);
+   var ordered=PORTALS.slice().sort(function(a,b){return (b.key===PORTAL)-(a.key===PORTAL)});
+   var btns=ordered.map(function(p){return r[p.link]?'<a class="btn '+(p.key===PORTAL?"primary":"sub")+'" href="'+r[p.link]+'" target="_blank" rel="nofollow sponsored noopener">'+p.label+"で見る"+(r[p.price]?" "+fmt(r[p.price])+"円":"")+"</a>":""}).join("");
+   return '<div class="row"><div class="rank">'+(idx+1)+'</div><div style="flex:1"><div class="name">'+r[0]+'</div>'+
+   '<div class="meta">'+r[1]+"｜"+r[2]+(r[15]?"｜"+r[15]+"年産":"")+(r[13]?"｜評価 "+Number(r[13]).toFixed(2)+(r[14]?"（"+fmt(r[14])+"件）":""):"")+"｜確認日 "+r[12]+'</div>'+
+   '<div class="nums">'+me.label+"寄付額 "+fmt(price)+"円｜"+kg+"kg｜1kg単価 "+fmt(price/kg)+"円｜1万円あたり "+(kg/price*10000).toFixed(1)+"kg</div>"+
+   "<div>"+btns+"</div></div></div>";
+ }).join(""):'<p class="note">該当する返礼品がありません。</p>';
+}).catch(function(){document.getElementById("list").innerHTML='<p class="note">データを読み込めませんでした。</p>'});
+</script></body></html>
