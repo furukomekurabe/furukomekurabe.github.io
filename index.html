@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="1Pog7cXKhwpMhFLozCdC8lS9cl2Bafd87oNSNDJ85L4">
 <title>こめくらべ｜ふるさと納税 お米の重さと寄付額 比較ランキング</title>
-<meta name="description" content="ふるさと納税のお米専門比較サイト。還元率ではなく「重さと寄付額」で比べます。1kg単価・実質単価・寄付1万円あたりの量でランキング。">
+<meta name="description" content="ふるさと納税のお米専門比較サイト。還元率ではなく「重さと寄付額」で比べます。1kg単価・寄付1万円あたりの量でランキング。">
 <link rel="icon" href="favicon.png?v=2" type="image/png">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="こめくらべ">
 <meta property="og:title" content="こめくらべ｜ふるさと納税 お米の重さと寄付額 比較ランキング">
-<meta property="og:description" content="ふるさと納税のお米専門比較サイト。還元率ではなく「重さと寄付額」で比べます。1kg単価・実質単価・寄付1万円あたりの量でランキング。">
+<meta property="og:description" content="ふるさと納税のお米専門比較サイト。還元率ではなく「重さと寄付額」で比べます。1kg単価・寄付1万円あたりの量でランキング。">
 <meta property="og:url" content="https://furukomekurabe.github.io/">
 <meta property="og:image" content="https://furukomekurabe.github.io/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -97,7 +97,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:30px 16px;bor
   <span class="pr">PR：本ページにはアフィリエイト広告が含まれます</span>
   <h1>2026年｜ふるさと納税 お米の重さと寄付額 比較ランキング</h1>
   <p class="updated">最終確認：2026年12月28日（価格・受付状況は変動します）</p>
-  <p class="lead">同じお米でも、ポータルサイトによって寄付額が違うことがあります。楽天・ふるなび・さとふるの価格を切り替えて比べられます。このサイトでは市販価格との還元率ではなく、<b>重さと寄付額だけ</b>で比べます。物差しは1kg単価、実質単価（自己負担2,000円を引いた単価）、寄付1万円あたりの量です。</p>
+  <p class="lead">同じお米でも、ポータルサイトによって寄付額が違うことがあります。楽天・ふるなび・さとふるの価格を切り替えて比べられます。このサイトでは市販価格との還元率ではなく、<b>重さと寄付額だけ</b>で比べます。物差しは1kg単価と寄付1万円あたりの量です。</p>
 
   <div class="stats" id="stats"></div>
 
@@ -133,7 +133,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:30px 16px;bor
       <button class="chip" data-w="5">5kg</button>
       <button class="chip" data-w="10">10kg</button>
       <button class="chip" data-w="15">15kg</button>
-      <button class="chip" data-w="20">20kg</button>
+      <button class="chip" data-w="20">20kg以上</button>
     </div>
     <div class="filters" id="kindFilters">
       <button class="chip on" data-k="">すべての種類</button>
@@ -151,11 +151,9 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:30px 16px;bor
       <label>物差し
         <select id="metric">
           <option value="perKg">1kg単価（安い順）</option>
-          <option value="realPerKg">実質単価（安い順）</option>
           <option value="per10k">寄付1万円あたりの量（多い順）</option>
           <option value="rating">評価（高い順）</option>
           <option value="donation">寄付額（安い順）</option>
-          <option value="kg">重さ（多い順）</option>
         </select>
       </label>
       <input type="search" id="q" placeholder="銘柄・品種・自治体で検索">
@@ -188,11 +186,10 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:30px 16px;bor
     <table>
       <tr><th>物差し</th><th>計算式</th><th>見どころ</th></tr>
       <tr><td>1kg単価</td><td>寄付額 ÷ 重さ</td><td>いちばん基本の比べ方。安いほどお得</td></tr>
-      <tr><td>実質単価</td><td>(寄付額 − 2,000円) ÷ 重さ</td><td>自己負担2,000円を引いた実質の単価。控除上限内が前提</td></tr>
       <tr><td>寄付1万円あたり</td><td>重さ ÷ 寄付額 × 10,000</td><td>予算1万円で何kgもらえるか</td></tr>
       <tr><td>何合分</td><td>重さ ÷ 0.15kg</td><td>1合=150gで換算</td></tr>
     </table>
-    <p class="note">注意点：実質単価は寄付額が控除上限の範囲内であることが前提です。訳あり・ブレンドは安い代わりに粒のばらつき等がある場合があります。精米は鮮度が落ちるため、消費ペースに合った重さを選ぶのがおすすめです。発送時期や在庫で寄付額が変わることがあります。</p>
+    <p class="note">注意点：訳あり・ブレンドは安い代わりに粒のばらつき等がある場合があります。精米は鮮度が落ちるため、消費ペースに合った重さを選ぶのがおすすめです。発送時期や在庫で寄付額が変わることがあります。</p>
   </section>
 
   <section class="card" id="about">
@@ -259,16 +256,14 @@ function loadItems(){
 }
 function price(i){var d=i[state.portal];return d.link?d.price:null}
 function perKg(i){return price(i)/i.kg}
-function realPerKg(i){return (price(i)-2000)/i.kg}
 function per10k(i){return i.kg/price(i)*10000}
 function fmt(n){return Math.round(n).toLocaleString("ja-JP")}
 var params=new URLSearchParams(location.search);
 var state={w:0,k:"",delivery:"",maxPrice:0,minPrice:0,metric:"perKg",q:"",portal:["rakuten","furunavi","satofull"].indexOf(params.get("portal"))>=0?params.get("portal"):"rakuten"};
-var metricLabel={perKg:"1kg単価",realPerKg:"実質単価",per10k:"1万円あたり",donation:"寄付額",kg:"重さ",rating:"評価"};
+var metricLabel={perKg:"1kg単価",per10k:"1万円あたり",donation:"寄付額",rating:"評価"};
 function portalLabel(key){return PORTALS.filter(function(p){return p.key===key})[0].label}
 function metricVal(i){
   if(state.metric==="perKg")return fmt(perKg(i))+"円/kg";
-  if(state.metric==="realPerKg")return fmt(realPerKg(i))+"円/kg";
   if(state.metric==="per10k")return per10k(i).toFixed(1)+"kg";
   if(state.metric==="donation")return fmt(price(i))+"円";
   if(state.metric==="rating")return i.rating?i.rating.toFixed(2):"―";
@@ -290,7 +285,7 @@ function render(){
     b.classList.toggle("on",b.dataset.portal===state.portal);
   });
   var list=pricedItems().filter(function(i){
-    if(state.w&&i.kg!==state.w)return false;
+    if(state.w===20){if(i.kg<20)return false;}else if(state.w&&i.kg!==state.w)return false;
     if(state.k&&i.kind!==state.k)return false;
     if(state.delivery&&i.delivery!==state.delivery)return false;
     if(state.maxPrice&&price(i)>state.maxPrice)return false;
@@ -300,7 +295,6 @@ function render(){
   });
   list.sort(function(a,b){
     if(state.metric==="perKg")return perKg(a)-perKg(b);
-    if(state.metric==="realPerKg")return realPerKg(a)-realPerKg(b);
     if(state.metric==="per10k")return per10k(b)-per10k(a);
     if(state.metric==="donation")return price(a)-price(b);
     if(state.metric==="rating")return (b.rating||0)-(a.rating||0)||(b.reviews||0)-(a.reviews||0);
@@ -329,7 +323,7 @@ function render(){
       '<div><div class="name">'+i.name+'</div>'+
       '<div class="meta"><span class="tag">'+i.kind+'</span><span class="tag">'+i.delivery+'</span>'+(i.year?'<span class="tag">'+i.year+'年産</span>':'')+i.city+'｜確認日 '+i.checked+(i.rating?'｜評価 '+i.rating.toFixed(2)+(i.reviews?'（'+fmt(i.reviews)+'件）':''):'')+(note?'｜<span class="portal-note">'+note+'</span>':'')+'</div>'+
       '<div class="nums">'+portalLabel(state.portal)+'寄付額 '+fmt(cur)+'円｜'+i.kg+'kg'+(i.bags?'（'+i.bags+'）':'')+
-      '｜1kg単価 '+fmt(perKg(i))+'円｜実質単価 '+fmt(realPerKg(i))+'円'+
+      '｜1kg単価 '+fmt(perKg(i))+'円'+
       '｜1万円あたり '+per10k(i).toFixed(1)+'kg｜約'+go+'合（1合あたり'+fmt(cur/go)+'円）</div>'+
       '<div class="btns">'+buttons+'</div></div>'+
       '<div class="big"><b>'+metricVal(i)+'</b><small>'+metricLabel[state.metric]+'</small>'+
