@@ -117,30 +117,37 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:30px 16px;bor
 <footer>こめくらべ｜ふるさと納税のお米比較<br>掲載情報の正確性には努めていますが、最終確認は各ポータルサイトでお願いします。</footer>
 
 <script>
-// データ: name=品名 city=自治体 kind=種類 donation=寄付額(円) kg=重さ bags=袋構成 link=商品ページ checked=確認日
-var items = [
- {name:"訳あり 福岡県産 ふくきらり 精米 20kg",city:"福岡県赤村",kind:"訳あり・ブレンド",donation:18500,kg:20,bags:"5kg×4袋",link:"https://furunavi.jp/product_detail.aspx?pid=641739",checked:"2026-12-24"},
- {name:"訳あり 甲佐の輝き 精米 20kg",city:"熊本県甲佐町",kind:"訳あり・ブレンド",donation:19000,kg:20,bags:"5kg×4袋",link:"https://furunavi.jp/product_detail.aspx?pid=683126",checked:"2026-12-24"},
- {name:"福岡県産 元気つくし 白米 10kg",city:"福岡県大木町",kind:"銘柄米",donation:10000,kg:10,bags:"5kg×2袋",link:"https://furunavi.jp/product_detail.aspx?pid=1704907",checked:"2026-12-24"},
- {name:"阿蘇だわら 精米 10kg",city:"熊本県高森町",kind:"訳あり・ブレンド",donation:10000,kg:10,bags:"5kg×2袋",link:"",checked:"2026-12-01"},
- {name:"わしづかみ 無洗米 10kg",city:"山形県酒田市",kind:"無洗米",donation:10000,kg:10,bags:"5kg×2袋",link:"",checked:"2026-12-01"},
- {name:"佐賀県産 さがびより 精米 10kg",city:"佐賀県上峰町",kind:"銘柄米",donation:10500,kg:10,bags:"",link:"https://furunavi.jp/product_detail.aspx?pid=1588262",checked:"2026-12-24"},
- {name:"福岡県産 夢つくし 精米 10kg",city:"福岡県大木町",kind:"銘柄米",donation:10500,kg:10,bags:"5kg×2袋",link:"https://furunavi.jp/product_detail.aspx?pid=1535868",checked:"2026-12-24"},
- {name:"佐賀県産 さがびより 精米 20kg",city:"佐賀県上峰町",kind:"銘柄米",donation:21500,kg:20,bags:"",link:"https://furunavi.jp/product_detail.aspx?pid=1510598",checked:"2026-12-24"},
- {name:"茨城県つくばみらい市産 コシヒカリ 10kg",city:"茨城県つくばみらい市",kind:"銘柄米",donation:11000,kg:10,bags:"5kg×2袋",link:"https://furunavi.jp/product_detail.aspx?pid=2105262",checked:"2026-12-24"},
- {name:"コシヒカリ・にじのきらめき 食べ比べ 20kg",city:"茨城県八千代町",kind:"食べ比べ",donation:23000,kg:20,bags:"5kg×4袋",link:"https://furunavi.jp/product_detail.aspx?pid=224792",checked:"2026-12-24"},
- {name:"コシヒカリ・にじのきらめき 食べ比べ 10kg",city:"茨城県八千代町",kind:"食べ比べ",donation:12000,kg:10,bags:"5kg+5kg",link:"https://furunavi.jp/product_detail.aspx?pid=747431",checked:"2026-12-24"},
- {name:"佐賀県産 さがびより 精米 5kg",city:"佐賀県上峰町",kind:"銘柄米",donation:6000,kg:5,bags:"",link:"https://furunavi.jp/product_detail.aspx?pid=1510593",checked:"2026-12-24"},
- {name:"コシヒカリ 白米 5kg",city:"兵庫県西脇市",kind:"銘柄米",donation:7000,kg:5,bags:"5kg×1袋",link:"https://furunavi.jp/product_detail.aspx?pid=1588870",checked:"2026-12-24"},
- {name:"秋田県井川町産 あきたこまち 無洗米 10kg",city:"秋田県井川町",kind:"無洗米",donation:14300,kg:10,bags:"5kg×2袋",link:"https://furunavi.jp/product_detail.aspx?pid=1270551",checked:"2026-12-24"},
- {name:"秋田県井川町産 あきたこまち 無洗米 5kg",city:"秋田県井川町",kind:"無洗米",donation:7400,kg:5,bags:"",link:"https://furunavi.jp/product_detail.aspx?pid=1270513",checked:"2026-12-24"},
- {name:"つや姫 精米 10kg",city:"山形県村山市",kind:"銘柄米",donation:16000,kg:10,bags:"5kg×2袋",link:"https://furunavi.jp/product_detail.aspx?pid=512829",checked:"2026-12-24"},
- {name:"北海道産 ゆめぴりか 白米 10kg",city:"北海道旭川市",kind:"銘柄米",donation:16000,kg:10,bags:"5kg×2袋",link:"https://furunavi.jp/product_detail.aspx?pid=1291713",checked:"2026-12-24"},
- {name:"北海道産 ななつぼし 10kg",city:"北海道北竜町",kind:"銘柄米",donation:17700,kg:10,bags:"5kg×2袋",link:"https://furunavi.jp/product_detail.aspx?pid=73534",checked:"2026-12-24"},
- {name:"北海道産 ゆめぴりか 精米 10kg",city:"北海道三笠市",kind:"銘柄米",donation:18000,kg:10,bags:"5kg×2袋",link:"https://furunavi.jp/product_detail.aspx?pid=517410",checked:"2026-12-24"},
- {name:"新潟県長岡産 コシヒカリ 特別栽培米 10kg",city:"新潟県長岡市",kind:"銘柄米",donation:21000,kg:10,bags:"5kg×2袋",link:"https://furunavi.jp/product_detail.aspx?pid=203654",checked:"2026-12-24"},
- {name:"南魚沼産 コシヒカリ 5kg",city:"新潟県南魚沼市",kind:"銘柄米",donation:15000,kg:5,bags:"5kg×1袋",link:"https://furunavi.jp/product_detail.aspx?pid=188991",checked:"2026-12-24"}
-];
+// データは items.csv で管理（品名,自治体,種類,寄付額,重さkg,袋構成,リンク,確認日）
+var items = [];
+function parseCSV(text){
+  var rows=[],row=[],cur="",q=false;
+  text=text.replace(/^\uFEFF/,"");
+  for(var i=0;i<text.length;i++){
+    var c=text[i];
+    if(q){
+      if(c==='"'){ if(text[i+1]==='"'){cur+='"';i++;} else q=false; }
+      else cur+=c;
+    }else if(c==='"') q=true;
+    else if(c===","){row.push(cur);cur="";}
+    else if(c==="\n"||c==="\r"){
+      if(c==="\r"&&text[i+1]==="\n")i++;
+      row.push(cur);cur="";rows.push(row);row=[];
+    }else cur+=c;
+  }
+  if(cur!==""||row.length){row.push(cur);rows.push(row);}
+  return rows;
+}
+function loadItems(){
+  fetch("items.csv").then(function(r){return r.text()}).then(function(text){
+    var rows=parseCSV(text);
+    items=rows.slice(1).filter(function(r){return r[0]}).map(function(r){
+      return {name:r[0],city:r[1],kind:r[2],donation:Number(r[3]),kg:Number(r[4]),bags:r[5]||"",link:r[6]||"",checked:r[7]||""};
+    });
+    renderStats();render();
+  }).catch(function(){
+    document.getElementById("list").innerHTML='<p class="note">データを読み込めませんでした。</p>';
+  });
+}
 function perKg(i){return i.donation/i.kg}
 function realPerKg(i){return (i.donation-2000)/i.kg}
 function per10k(i){return i.kg/i.donation*10000}
@@ -202,7 +209,7 @@ document.querySelectorAll("#kindFilters .chip").forEach(function(b){b.onclick=fu
 }});
 document.getElementById("metric").onchange=function(e){state.metric=e.target.value;render()};
 document.getElementById("q").oninput=function(e){state.q=e.target.value.trim();render()};
-renderStats();render();
+loadItems();
 </script>
 </body>
 </html>
