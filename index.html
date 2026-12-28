@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>こめくらべ｜ふるさと納税 お米の重さと寄付額 比較ランキング</title>
+<meta name="description" content="ふるさと納税のお米専門比較サイト。還元率ではなく「重さと寄付額」で比べます。1kg単価・実質単価・寄付1万円あたりの量でランキング。">
+<style>
+:root{--bg:#faf6ee;--card:#fff;--ink:#2b2620;--muted:#7a7264;--accent:#c0392b;--green:#3e7c4f;--gold:#b8860b;--line:#e8e0d0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;line-height:1.7}
+header{background:var(--card);border-bottom:3px solid var(--accent);padding:14px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:26px;font-weight:900;letter-spacing:.05em}
+.logo span{color:var(--accent)}
+.tagline{color:var(--muted);font-size:13px}
+nav{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:700}
+main{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+.pr{display:inline-block;background:#f3e9d2;border:1px solid var(--line);border-radius:4px;padding:1px 8px;font-size:12px;color:var(--muted)}
+h1{font-size:26px;line-height:1.4;margin:10px 0 6px}
+.updated{color:var(--muted);font-size:13px}
+.lead{font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center}
+.stat b{font-size:20px;display:block}
+.stat small{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:18px 0}
+h2{font-size:20px;margin:0 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 14px;cursor:pointer;font-size:14px}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+select,input[type=search]{padding:6px 10px;border:1px solid var(--line);border-radius:8px;font-size:14px}
+.row{display:grid;grid-template-columns:44px 1fr auto;gap:12px;padding:14px 6px;border-bottom:1px solid var(--line);align-items:center}
+.rank{width:38px;height:38px;border-radius:50%;background:#efe7d6;display:flex;align-items:center;justify-content:center;font-weight:900}
+.rank.r1{background:#f6d365}.rank.r2{background:#e3e6e8}.rank.r3{background:#e8b08a}
+.name{font-weight:800;font-size:16px}
+.meta{color:var(--muted);font-size:13px}
+.tag{display:inline-block;background:#eef4ee;color:var(--green);border-radius:4px;padding:0 6px;font-size:12px;margin-right:6px}
+.nums{font-size:13px;color:#4a443a}
+.big{text-align:right}
+.big b{font-size:22px;color:var(--accent)}
+.big small{display:block;color:var(--muted)}
+.bar{height:6px;background:#f0e8d8;border-radius:3px;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--green);border-radius:3px}
+a.btn{display:inline-block;background:var(--green);color:#fff;text-decoration:none;border-radius:8px;padding:5px 14px;font-size:13px;font-weight:700;margin-top:6px}
+.note{font-size:13px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:30px 16px;border-top:1px solid var(--line)}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.row{grid-template-columns:38px 1fr}.big{grid-column:2;text-align:left}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">こめ<span>くらべ</span></div>
+  <div class="tagline">ふるさと納税のお米専門。還元率ではなく「重さと寄付額」で比べる比較サイト</div>
+  <nav><a href="#ranking">ランキング</a><a href="#howto">計算方法</a><a href="#about">このサイトについて</a></nav>
+</header>
+<main>
+  <span class="pr">PR：本ページにはアフィリエイト広告が含まれます</span>
+  <h1>2026年｜ふるさと納税 お米の重さと寄付額 比較ランキング</h1>
+  <p class="updated">最終確認：2026年12月28日（価格・受付状況は変動します）</p>
+  <p class="lead">同じ10kgのお米でも、寄付額は10,000円から21,000円まで差があります。このサイトでは市販価格との還元率ではなく、<b>重さと寄付額だけ</b>で比べます。物差しは1kg単価、実質単価（自己負担2,000円を引いた単価）、寄付1万円あたりの量です。</p>
+
+  <div class="stats" id="stats"></div>
+
+  <section class="card" id="ranking">
+    <h2>ランキング</h2>
+    <div class="filters" id="weightFilters">
+      <button class="chip on" data-w="0">すべて</button>
+      <button class="chip" data-w="5">5kg</button>
+      <button class="chip" data-w="10">10kg</button>
+      <button class="chip" data-w="20">20kg</button>
+    </div>
+    <div class="filters" id="kindFilters">
+      <button class="chip on" data-k="">すべての種類</button>
+      <button class="chip" data-k="銘柄米">銘柄米</button>
+      <button class="chip" data-k="訳あり・ブレンド">訳あり・ブレンド</button>
+      <button class="chip" data-k="無洗米">無洗米</button>
+      <button class="chip" data-k="食べ比べ">食べ比べ</button>
+    </div>
+    <div class="filters">
+      <label>物差し
+        <select id="metric">
+          <option value="perKg">1kg単価（安い順）</option>
+          <option value="realPerKg">実質単価（安い順）</option>
+          <option value="per10k">寄付1万円あたりの量（多い順）</option>
+          <option value="donation">寄付額（安い順）</option>
+          <option value="kg">重さ（多い順）</option>
+        </select>
+      </label>
+      <input type="search" id="q" placeholder="品種・自治体で検索">
+    </div>
+    <div id="list"></div>
+    <p class="note">※画像はイメージです。返礼品の写真は各ポータルサイトの商品ページでご確認ください。パックご飯と定期便は対象外です。</p>
+  </section>
+
+  <section class="card" id="howto">
+    <h2>計算方法</h2>
+    <table>
+      <tr><th>物差し</th><th>計算式</th><th>見どころ</th></tr>
+      <tr><td>1kg単価</td><td>寄付額 ÷ 重さ</td><td>いちばん基本の比べ方。安いほどお得</td></tr>
+      <tr><td>実質単価</td><td>(寄付額 − 2,000円) ÷ 重さ</td><td>自己負担2,000円を引いた実質の単価。控除上限内が前提</td></tr>
+      <tr><td>寄付1万円あたり</td><td>重さ ÷ 寄付額 × 10,000</td><td>予算1万円で何kgもらえるか</td></tr>
+      <tr><td>何合分</td><td>重さ ÷ 0.15kg</td><td>1合=150gで換算</td></tr>
+    </table>
+    <p class="note">注意点：実質単価は寄付額が控除上限の範囲内であることが前提です。訳あり・ブレンドは安い代わりに粒のばらつき等がある場合があります。精米は鮮度が落ちるため、消費ペースに合った重さを選ぶのがおすすめです。発送時期や在庫で寄付額が変わることがあります。</p>
+  </section>
+
+  <section class="card" id="about">
+    <h2>このサイトについて</h2>
+    <p>「こめくらべ」は、ふるさと納税の返礼品のうちお米だけを、重さと寄付額で比較する個人運営のサイトです。</p>
+    <p class="note">データ出典：ふるなび「白米の人気返礼品ランキング」（2026年12月24日時点）19品、および2026年12月1日確認の2品。寄付額・内容量・受付状況は変動するため、寄付前に必ず各ポータルサイトの商品ページで最新情報をご確認ください。本サイトのリンク経由で寄付が行われた場合、運営者に報酬が発生することがあります。</p>
+  </section>
+</main>
+<footer>こめくらべ｜ふるさと納税のお米比較<br>掲載情報の正確性には努めていますが、最終確認は各ポータルサイトでお願いします。</footer>
+
+<script>
+// データ: name=品名 city=自治体 kind=種類 donation=寄付額(円) kg=重さ bags=袋構成 link=商品ページ checked=確認日
+var items = [
+ {name:"訳あり 福岡県産 ふくきらり 精米 20kg",city:"福岡県赤村",kind:"訳あり・ブレンド",donation:18500,kg:20,bags:"5kg×4袋",link:"https://furunavi.jp/product_detail.aspx?pid=641739",checked:"2026-12-24"},
+ {name:"訳あり 甲佐の輝き 精米 20kg",city:"熊本県甲佐町",kind:"訳あり・ブレンド",donation:19000,kg:20,bags:"5kg×4袋",link:"https://furunavi.jp/product_detail.aspx?pid=683126",checked:"2026-12-24"},
+ {name:"福岡県産 元気つくし 白米 10kg",city:"福岡県大木町",kind:"銘柄米",donation:10000,kg:10,bags:"5kg×2袋",link:"https://furunavi.jp/product_detail.aspx?pid=1704907",checked:"2026-12-24"},
+ {name:"阿蘇だわら 精米 10kg",city:"熊本県高森町",kind:"訳あり・ブレンド",donation:10000,kg:10,bags:"5kg×2袋",link:"",checked:"2026-12-01"},
+ {name:"わしづかみ 無洗米 10kg",city:"山形県酒田市",kind:"無洗米",donation:10000,kg:10,bags:"5kg×2袋",link:"",checked:"2026-12-01"},
+ {name:"佐賀県産 さがびより 精米 10kg",city:"佐賀県上峰町",kind:"銘柄米",donation:10500,kg:10,bags:"",link:"https://furunavi.jp/product_detail.aspx?pid=1588262",checked:"2026-12-24"},
+ {name:"福岡県産 夢つくし 精米 10kg",city:"福岡県大木町",kind:"銘柄米",donation:10500,kg:10,bags:"5kg×2袋",link:"https://furunavi.jp/product_detail.aspx?pid=1535868",checked:"2026-12-24"},
+ {name:"佐賀県産 さがびより 精米 20kg",city:"佐賀県上峰町",kind:"銘柄米",donation:21500,kg:20,bags:"",link:"https://furunavi.jp/product_detail.aspx?pid=1510598",checked:"2026-12-24"},
+ {name:"茨城県つくばみらい市産 コシヒカリ 10kg",city:"茨城県つくばみらい市",kind:"銘柄米",donation:11000,kg:10,bags:"5kg×2袋",link:"https://furunavi.jp/product_detail.aspx?pid=2105262",checked:"2026-12-24"},
+ {name:"コシヒカリ・にじのきらめき 食べ比べ 20kg",city:"茨城県八千代町",kind:"食べ比べ",donation:23000,kg:20,bags:"5kg×4袋",link:"https://furunavi.jp/product_detail.aspx?pid=224792",checked:"2026-12-24"},
+ {name:"コシヒカリ・にじのきらめき 食べ比べ 10kg",city:"茨城県八千代町",kind:"食べ比べ",donation:12000,kg:10,bags:"5kg+5kg",link:"https://furunavi.jp/product_detail.aspx?pid=747431",checked:"2026-12-24"},
+ {name:"佐賀県産 さがびより 精米 5kg",city:"佐賀県上峰町",kind:"銘柄米",donation:6000,kg:5,bags:"",link:"https://furunavi.jp/product_detail.aspx?pid=1510593",checked:"2026-12-24"},
+ {name:"コシヒカリ 白米 5kg",city:"兵庫県西脇市",kind:"銘柄米",donation:7000,kg:5,bags:"5kg×1袋",link:"https://furunavi.jp/product_detail.aspx?pid=1588870",checked:"2026-12-24"},
+ {name:"秋田県井川町産 あきたこまち 無洗米 10kg",city:"秋田県井川町",kind:"無洗米",donation:14300,kg:10,bags:"5kg×2袋",link:"https://furunavi.jp/product_detail.aspx?pid=1270551",checked:"2026-12-24"},
+ {name:"秋田県井川町産 あきたこまち 無洗米 5kg",city:"秋田県井川町",kind:"無洗米",donation:7400,kg:5,bags:"",link:"https://furunavi.jp/product_detail.aspx?pid=1270513",checked:"2026-12-24"},
+ {name:"つや姫 精米 10kg",city:"山形県村山市",kind:"銘柄米",donation:16000,kg:10,bags:"5kg×2袋",link:"https://furunavi.jp/product_detail.aspx?pid=512829",checked:"2026-12-24"},
+ {name:"北海道産 ゆめぴりか 白米 10kg",city:"北海道旭川市",kind:"銘柄米",donation:16000,kg:10,bags:"5kg×2袋",link:"https://furunavi.jp/product_detail.aspx?pid=1291713",checked:"2026-12-24"},
+ {name:"北海道産 ななつぼし 10kg",city:"北海道北竜町",kind:"銘柄米",donation:17700,kg:10,bags:"5kg×2袋",link:"https://furunavi.jp/product_detail.aspx?pid=73534",checked:"2026-12-24"},
+ {name:"北海道産 ゆめぴりか 精米 10kg",city:"北海道三笠市",kind:"銘柄米",donation:18000,kg:10,bags:"5kg×2袋",link:"https://furunavi.jp/product_detail.aspx?pid=517410",checked:"2026-12-24"},
+ {name:"新潟県長岡産 コシヒカリ 特別栽培米 10kg",city:"新潟県長岡市",kind:"銘柄米",donation:21000,kg:10,bags:"5kg×2袋",link:"https://furunavi.jp/product_detail.aspx?pid=203654",checked:"2026-12-24"},
+ {name:"南魚沼産 コシヒカリ 5kg",city:"新潟県南魚沼市",kind:"銘柄米",donation:15000,kg:5,bags:"5kg×1袋",link:"https://furunavi.jp/product_detail.aspx?pid=188991",checked:"2026-12-24"}
+];
+function perKg(i){return i.donation/i.kg}
+function realPerKg(i){return (i.donation-2000)/i.kg}
+function per10k(i){return i.kg/i.donation*10000}
+function fmt(n){return Math.round(n).toLocaleString("ja-JP")}
+var state={w:0,k:"",metric:"perKg",q:""};
+var metricLabel={perKg:"1kg単価",realPerKg:"実質単価",per10k:"1万円あたり",donation:"寄付額",kg:"重さ"};
+function metricVal(i){
+  if(state.metric==="perKg")return fmt(perKg(i))+"円/kg";
+  if(state.metric==="realPerKg")return fmt(realPerKg(i))+"円/kg";
+  if(state.metric==="per10k")return per10k(i).toFixed(1)+"kg";
+  if(state.metric==="donation")return fmt(i.donation)+"円";
+  return i.kg+"kg";
+}
+function renderStats(){
+  var sorted=items.map(perKg).sort(function(a,b){return a-b});
+  var median=sorted[Math.floor(sorted.length/2)];
+  document.getElementById("stats").innerHTML=
+    '<div class="stat"><b>'+items.length+'品</b><small>掲載返礼品</small></div>'+
+    '<div class="stat"><b>'+fmt(sorted[0])+'円/kg</b><small>最安の1kg単価</small></div>'+
+    '<div class="stat"><b>'+fmt(median)+'円/kg</b><small>中央値</small></div>'+
+    '<div class="stat"><b>'+fmt(sorted[sorted.length-1])+'円/kg</b><small>最高の1kg単価</small></div>';
+}
+function render(){
+  var list=items.filter(function(i){
+    if(state.w&&i.kg!==state.w)return false;
+    if(state.k&&i.kind!==state.k)return false;
+    if(state.q&&(i.name+i.city).indexOf(state.q)<0)return false;
+    return true;
+  });
+  list.sort(function(a,b){
+    if(state.metric==="perKg")return perKg(a)-perKg(b);
+    if(state.metric==="realPerKg")return realPerKg(a)-realPerKg(b);
+    if(state.metric==="per10k")return per10k(b)-per10k(a);
+    if(state.metric==="donation")return a.donation-b.donation;
+    return b.kg-a.kg;
+  });
+  var maxPerKg=Math.max.apply(null,items.map(perKg));
+  document.getElementById("list").innerHTML=list.map(function(i,idx){
+    var go=Math.round(i.kg/0.15);
+    var link=i.link?'<br><a class="btn" href="'+i.link+'" target="_blank" rel="nofollow sponsored noopener">商品ページで見る</a>':'<br><span class="note">商品ページリンク準備中</span>';
+    return '<div class="row"><div class="rank r'+(idx+1)+'">'+(idx+1)+'</div>'+
+      '<div><div class="name">'+i.name+'</div>'+
+      '<div class="meta"><span class="tag">'+i.kind+'</span>'+i.city+'｜確認日 '+i.checked+'</div>'+
+      '<div class="nums">寄付額 '+fmt(i.donation)+'円｜'+i.kg+'kg'+(i.bags?'（'+i.bags+'）':'')+
+      '｜1kg単価 '+fmt(perKg(i))+'円｜実質単価 '+fmt(realPerKg(i))+'円'+
+      '｜1万円あたり '+per10k(i).toFixed(1)+'kg｜約'+go+'合（1合あたり'+fmt(i.donation/go)+'円）</div>'+
+      link+'</div>'+
+      '<div class="big"><b>'+metricVal(i)+'</b><small>'+metricLabel[state.metric]+'</small>'+
+      '<div class="bar"><i style="width:'+Math.round(perKg(i)/maxPerKg*100)+'%"></i></div></div></div>';
+  }).join("")||'<p class="note">条件に合う返礼品がありません。</p>';
+}
+document.querySelectorAll("#weightFilters .chip").forEach(function(b){b.onclick=function(){
+  document.querySelectorAll("#weightFilters .chip").forEach(function(x){x.classList.remove("on")});
+  b.classList.add("on");state.w=Number(b.dataset.w);render();
+}});
+document.querySelectorAll("#kindFilters .chip").forEach(function(b){b.onclick=function(){
+  document.querySelectorAll("#kindFilters .chip").forEach(function(x){x.classList.remove("on")});
+  b.classList.add("on");state.k=b.dataset.k;render();
+}});
+document.getElementById("metric").onchange=function(e){state.metric=e.target.value;render()};
+document.getElementById("q").oninput=function(e){state.q=e.target.value.trim();render()};
+renderStats();render();
+</script>
+</body>
+</html>
