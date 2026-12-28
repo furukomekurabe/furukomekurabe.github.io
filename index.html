@@ -151,7 +151,6 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:30px 16px;bor
       <label>物差し
         <select id="metric">
           <option value="perKg">1kg単価（安い順）</option>
-          <option value="per10k">寄付1万円あたりの量（多い順）</option>
           <option value="rating">評価（高い順）</option>
           <option value="donation">寄付額（安い順）</option>
         </select>
@@ -260,11 +259,10 @@ function per10k(i){return i.kg/price(i)*10000}
 function fmt(n){return Math.round(n).toLocaleString("ja-JP")}
 var params=new URLSearchParams(location.search);
 var state={w:0,k:"",delivery:"",maxPrice:0,minPrice:0,metric:"perKg",q:"",portal:["rakuten","furunavi","satofull"].indexOf(params.get("portal"))>=0?params.get("portal"):"rakuten"};
-var metricLabel={perKg:"1kg単価",per10k:"1万円あたり",donation:"寄付額",rating:"評価"};
+var metricLabel={perKg:"1kg単価",donation:"寄付額",rating:"評価"};
 function portalLabel(key){return PORTALS.filter(function(p){return p.key===key})[0].label}
 function metricVal(i){
   if(state.metric==="perKg")return fmt(perKg(i))+"円/kg";
-  if(state.metric==="per10k")return per10k(i).toFixed(1)+"kg";
   if(state.metric==="donation")return fmt(price(i))+"円";
   if(state.metric==="rating")return i.rating?i.rating.toFixed(2):"―";
   return i.kg+"kg";
@@ -295,7 +293,6 @@ function render(){
   });
   list.sort(function(a,b){
     if(state.metric==="perKg")return perKg(a)-perKg(b);
-    if(state.metric==="per10k")return per10k(b)-per10k(a);
     if(state.metric==="donation")return price(a)-price(b);
     if(state.metric==="rating")return (b.rating||0)-(a.rating||0)||(b.reviews||0)-(a.reviews||0);
     return b.kg-a.kg;
