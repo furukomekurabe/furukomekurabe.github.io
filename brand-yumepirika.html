@@ -37,7 +37,7 @@ main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
 </main>
 <script>
 var BRAND="ゆめぴりか";
-var PORTALS=[{key:"rakuten",label:"楽天",price:6,link:7},{key:"furunavi",label:"ふるなび",price:8,link:9},{key:"satofull",label:"さとふる",price:10,link:11}];
+var PORTALS=[{key:"rakuten",label:"楽天",price:6,link:7},{key:"furunavi",label:"ふるなび",price:8,link:9},{key:"satofull",label:"さとふる",price:10,link:11},{key:"choice",label:"ふるさとチョイス",price:18,link:19}];
 function parseCSV(t){var rows=[],row=[],cur="",q=false;for(var i=0;i<t.length;i++){var c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){cur+='"';i++}else q=false}else cur+=c}else if(c=='"')q=true;else if(c==","){row.push(cur);cur=""}else if(c=="\n"){row.push(cur);rows.push(row);row=[];cur=""}else if(c!="\r")cur+=c}if(cur!==""||row.length){row.push(cur);rows.push(row)}return rows}
 function fmt(n){return Math.round(n).toLocaleString("ja-JP")}
 function minPrice(r){var ps=PORTALS.filter(function(p){return r[p.price]&&r[p.link]}).map(function(p){return Number(r[p.price])});return ps.length?Math.min.apply(null,ps):0}
