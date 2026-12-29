@@ -294,15 +294,26 @@ function renderStats(){
     '<div class="stat"><b>'+fmt(sorted[sorted.length-1])+'円/kg</b><small>最高の1kg単価</small></div>';
 }
 var BRAND_HUE={"コシヒカリ":0,"ゆめぴりか":210,"あきたこまち":120,"ひとめぼれ":280,"つや姫":45,"ヒノヒカリ":25,"さがびより":160,"はえぬき":90,"青天の霹靂":190,"新之助":240,"雪若丸":200,"ミルキークイーン":320,"いのちの壱":60,"サキホコレ":140,"だて正夢":300,"富富富":75};
+
+function bagHtml(brand,kg){
+  var hue=BRAND_HUE[brand];
+  if(hue===undefined){var h=0;var t=brand||"お米";for(var k=0;k<t.length;k++)h=(h*31+t.charCodeAt(k))%360;hue=h;}
+  return '<img class="bag" src="rice-bag.webp" alt="" loading="lazy" style="filter:hue-rotate('+hue+'deg)"><div class="bag-text">'+(brand||"お米")+'<br>'+kg+'kg</div><div class="bag-note">※画像はイメージです</div>';
+}
+function checkBrokenImages(){
+  document.querySelectorAll(".thumb img").forEach(function(img){
+    if(img.classList.contains("bag"))return;
+    function fix(){var t=img.closest(".thumb");if(t)t.innerHTML=bagHtml(t.dataset.brand,t.dataset.kg);}
+    if(img.complete&&img.naturalWidth===0)fix();
+    else img.addEventListener("error",fix);
+  });
+}
 function thumbHtml(i){
   var link=i.rakuten.link||"";
   var pc="";
   try{pc=new URL(link).searchParams.get("pc")||"";}catch(e){}
-  if(pc&&rakutenImages[pc])return '<div class="thumb">'+rakutenImages[pc]+'</div>';
-  var hue=BRAND_HUE[i.brand];
-  if(hue===undefined){var h=0;for(var k=0;k<(i.brand||i.name).length;k++)h=(h*31+(i.brand||i.name).charCodeAt(k))%360;hue=h;}
-  var label=(i.brand||"お米")+"<br>"+i.kg+"kg";
-  return '<div class="thumb"><img class="bag" src="rice-bag.webp" alt="" loading="lazy" style="filter:hue-rotate('+hue+'deg)"><div class="bag-text">'+label+'</div><div class="bag-note">※画像はイメージです</div></div>';
+  if(pc&&rakutenImages[pc])return '<div class="thumb" data-brand="'+(i.brand||'')+'" data-kg="'+i.kg+'">'+rakutenImages[pc]+'</div>';
+  return '<div class="thumb">'+bagHtml(i.brand,i.kg)+'</div>';
 }
 function render(){
   document.querySelectorAll("#portalFilters .chip").forEach(function(b){
@@ -352,6 +363,7 @@ function render(){
       '<div class="big"><b>'+metricVal(i)+'</b><small>'+metricLabel[state.metric]+'</small>'+
       '<div class="bar"><i style="width:'+Math.round(perKg(i)/maxPerKg*100)+'%"></i></div></div></div>';
   }).join("")+(total>list.length?'<p class="note">上位'+list.length+'点を表示中（全'+total+'点）。絞り込みや検索で条件を変えると上位100点から表示し直します。</p><button class="chip" id="moreBtn">次の100点を表示</button>':total?'<p class="note">全'+total+'点を表示中</p>':'<p class="note">条件に合う返礼品がありません。</p>')||'<p class="note">条件に合う返礼品がありません。</p>';
+  checkBrokenImages();
   var mb=document.getElementById("moreBtn");
   if(mb)mb.onclick=function(){render._limit=(render._limit||100)+100;render();};
 }
