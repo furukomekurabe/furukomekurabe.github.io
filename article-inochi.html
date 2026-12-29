@@ -25,7 +25,7 @@ table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card)}
 footer{color:var(--muted);font-size:13px;text-align:center;padding:30px 16px;border-top:1px solid var(--line)}
 .freshness-bar{background:#eef4ee;border:1px solid #cfe0d2;color:#2f5d3e;border-radius:8px;padding:7px 12px;margin:10px 0;font-size:13px;text-align:center}
 @media(max-width:640px){h1{font-size:20px}table{font-size:12px}}
-</style></head><body>
+</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#c0392b"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="こめくらべ"></head><body>
 <header><div class="logo"><a href="index.html"><img src="favicon.svg?v=2" alt="" width="34" height="34" style="vertical-align:-6px;border-radius:8px;margin-right:8px">こめ<span>くらべ</span></a></div>
 <div class="tagline">ふるさと納税のお米専門。還元率ではなく「重さと寄付額」で比べる比較サイト</div>
 <nav><a href="index.html#ranking">ランキング</a><a href="index.html#about">このサイトについて</a><a href="contact.html">お問い合わせ</a></nav></header>
@@ -84,4 +84,4 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:30px 16px;bor
 </main>
 <footer>こめくらべ｜ふるさと納税のお米比較<br><a href="contact.html">お問い合わせ</a></footer>
 <script src="freshness.js"></script>
-</body></html>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script></body></html>
