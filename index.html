@@ -192,7 +192,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:30px 16px;bor
       <button class="chip" data-brand="富富富">富富富</button>
     </div>
     <div id="list"></div>
-    <p class="note">※画像はイメージです。返礼品の写真は各ポータルサイトの商品ページでご確認ください。パックご飯は対象外です。定期便は総量と寄付額で比べています。</p>
+    <p class="note">※一部の返礼品はイメージ画像で表示しています。返礼品の写真は各ポータルサイトの商品ページでもご確認ください。パックご飯は対象外です。定期便は総量と寄付額で比べています。</p>
   </section>
 
 
@@ -313,6 +313,8 @@ function thumbHtml(i){
   var pc="";
   try{pc=new URL(link).searchParams.get("pc")||"";}catch(e){}
   if(pc&&rakutenImages[pc])return '<div class="thumb" data-brand="'+(i.brand||'')+'" data-kg="'+i.kg+'">'+rakutenImages[pc]+'</div>';
+  var fm=/pid=(\d+)/.exec(i.furunavi.link||"");
+  if(fm)return '<div class="thumb" data-brand="'+(i.brand||'')+'" data-kg="'+i.kg+'"><a href="'+i.furunavi.link+'" target="_blank" rel="nofollow sponsored noopener"><img src="https://cf.furunavi.jp/Api/ProductImages/v1?ProductId='+fm[1]+'&Type=1" alt="" loading="lazy" style="width:80px;height:80px;object-fit:cover"></a></div>';
   return '<div class="thumb">'+bagHtml(i.brand,i.kg)+'</div>';
 }
 function render(){
