@@ -1,4 +1,4 @@
-const CACHE = 'komekurabe-v3';
+const CACHE = 'komekurabe-v4';
 const CORE = ['./', './index.html', './items.csv', './freshness.js', './rice-bag.webp', './rakuten-images.json', './favicon.svg', './icon-192.png', './icon-512.png', './manifest.webmanifest'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
