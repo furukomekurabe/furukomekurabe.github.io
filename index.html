@@ -108,7 +108,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:30px 16px;bor
 <main>
   <span class="pr">PR：本ページにはアフィリエイト広告が含まれます</span>
   <h1>2026年｜ふるさと納税 お米の重さと寄付額 比較ランキング</h1>
-  <div class="freshness-bar"><b>894品</b>を毎週チェック｜最終確認日：<b>2026年12月28日</b>｜楽天・ふるなび・さとふる横断比較</div>
+  <div class="freshness-bar"><b>894品</b>を毎週チェック｜最終確認日：<b>2026年12月28日</b>｜楽天・ふるなび・さとふる・ふるさとチョイス横断比較</div>
   <div class="deadline-bar" id="deadlineBar"></div>
   <p class="updated">最終確認：2026年12月28日（価格・受付状況は変動します）</p>
   <p class="lead">同じお米でも、ポータルサイトによって寄付額が違うことがあります。楽天・ふるなび・さとふるの価格を切り替えて比べられます。このサイトでは市販価格との還元率ではなく、<b>重さと寄付額だけ</b>で比べます。物差しは1kg単価と寄付1万円あたりの量です。</p>
@@ -141,6 +141,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:30px 16px;bor
       <button class="chip on" data-portal="rakuten">楽天の価格で並べる</button>
       <button class="chip" data-portal="furunavi">ふるなびの価格で並べる</button>
       <button class="chip" data-portal="satofull">さとふるの価格で並べる</button>
+        <button class="chip" data-portal="choice">ふるさとチョイスの価格で並べる</button>
     </div>
     <div class="filters" id="weightFilters">
       <button class="chip on" data-w="0">すべて</button>
@@ -211,7 +212,8 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:30px 16px;bor
 <section class="card"><h2>目的別ランキング</h2><p class="note">
 楽天：<a href="rakuten-20kg.html">20kg安い順</a>｜<a href="rakuten-10kg.html">10kg比較</a>｜<a href="rakuten-10000yen.html">寄付1万円で買えるお米</a>｜<a href="rakuten-musenmai.html">無洗米比較</a><br>
 ふるなび：<a href="furunavi-20kg.html">20kg安い順</a>｜<a href="furunavi-10kg.html">10kg比較</a>｜<a href="furunavi-10000yen.html">寄付1万円で買えるお米</a>｜<a href="furunavi-musenmai.html">無洗米比較</a><br>
-さとふる：<a href="satofull-20kg.html">20kg安い順</a>｜<a href="satofull-10kg.html">10kg比較</a>｜<a href="satofull-10000yen.html">寄付1万円で買えるお米</a>｜<a href="satofull-musenmai.html">無洗米比較</a>
+さとふる：<a href="satofull-20kg.html">20kg安い順</a>｜<a href="satofull-10kg.html">10kg比較</a>｜<a href="satofull-10000yen.html">寄付1万円で買えるお米</a>｜<a href="satofull-musenmai.html">無洗米比較</a><br>
+ふるさとチョイス：<a href="choice-20kg.html">20kg安い順</a>｜<a href="choice-10kg.html">10kg比較</a>｜<a href="choice-10000yen.html">寄付1万円で買えるお米</a>｜<a href="choice-musenmai.html">無洗米比較</a>
 </p></section>
 <section class="card"><h2>銘柄別ランキング</h2><p class="note"><a href="brand-koshihikari.html">コシヒカリ</a>｜<a href="brand-yumepirika.html">ゆめぴりか</a>｜<a href="brand-akitakomachi.html">あきたこまち</a>｜<a href="brand-hitomebore.html">ひとめぼれ</a>｜<a href="brand-tsuyahime.html">つや姫</a>｜<a href="brand-hinohikari.html">ヒノヒカリ</a>｜<a href="brand-sagabiyori.html">さがびより</a>｜<a href="brand-haenuki.html">はえぬき</a>｜<a href="brand-seiten-no-hekireki.html">青天の霹靂</a>｜<a href="brand-shinnosuke.html">新之助</a>｜<a href="brand-yukiwakamaru.html">雪若丸</a>｜<a href="brand-milky-queen.html">ミルキークイーン</a>｜<a href="brand-inochi-no-ichi.html">いのちの壱</a>｜<a href="brand-sakihokore.html">サキホコレ</a>｜<a href="brand-date-masayume.html">だて正夢</a>｜<a href="brand-fufufu.html">富富富</a></p></section>
   <div class="ad-slot"><span class="pr">PR</span><a href="https://hb.afl.rakuten.co.jp/hsc/5b9fbc49.a4f9116a.5b9fbc4a.00fcf3dc/?link_type=pict&ut=eyJwYWdlIjoic2hvcCIsInR5cGUiOiJwaWN0Iiwic2l6ZSI6IjMwMHg0MDAiLCJuYW0iOjEsImNvbXAiOiJkb3duIiwicHJpY2UiOjAsImJvciI6MCwiY29sIjoxLCJiYnRuIjoxLCJwcm9kIjowLCJhbXAiOmZhbHNlfQ%3D%3D" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;"><img src="https://hbb.afl.rakuten.co.jp/hsb/5b9fbc49.a4f9116a.5b9fbc4a.00fcf3dc/?me_id=1&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Ffukushima_furusato%2Fcabinet%2Fimage%2Faf-banner%2Ffurusato_affiliate.jpg%3F_ex%3D300x250&s=300x250&t=pict" border="0" style="margin:2px" alt="" title=""></a></div>
@@ -226,7 +228,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:30px 16px;bor
 var items = [];
 var rakutenImages={};
 fetch("rakuten-images.json").then(function(r){return r.json()}).then(function(j){rakutenImages=j;if(items.length)render();}).catch(function(){});
-var PORTALS=[{key:"rakuten",label:"楽天"},{key:"furunavi",label:"ふるなび"},{key:"satofull",label:"さとふる"}];
+var PORTALS=[{key:"rakuten",label:"楽天"},{key:"furunavi",label:"ふるなび"},{key:"satofull",label:"さとふる"},{key:"choice",label:"ふるさとチョイス"}];
 function parseCSV(text){
   var rows=[],row=[],cur="",q=false;
   text=text.replace(/^\uFEFF/,"");
@@ -253,6 +255,7 @@ function loadItems(){
         rakuten:{price:r[6]?Number(r[6]):null,link:r[7]||""},
         furunavi:{price:r[8]?Number(r[8]):null,link:r[9]||""},
         satofull:{price:r[10]?Number(r[10]):null,link:r[11]||""},
+        choice:{price:r[18]?Number(r[18]):null,link:r[19]||""},
         checked:r[12]||"",rating:r[13]?Number(r[13]):null,reviews:r[14]?Number(r[14]):null,year:r[15]||"",brand:r[16]||"",status:r[17]||"販売中"};
     });
     renderStats();render();
@@ -265,7 +268,7 @@ function perKg(i){return price(i)/i.kg}
 function per10k(i){return i.kg/price(i)*10000}
 function fmt(n){return Math.round(n).toLocaleString("ja-JP")}
 var params=new URLSearchParams(location.search);
-var state={w:0,k:"",delivery:"",maxPrice:0,minPrice:0,metric:"perKg",q:"",portal:["rakuten","furunavi","satofull"].indexOf(params.get("portal"))>=0?params.get("portal"):"rakuten"};
+var state={w:0,k:"",delivery:"",maxPrice:0,minPrice:0,metric:"perKg",q:"",portal:["rakuten","furunavi","satofull","choice"].indexOf(params.get("portal"))>=0?params.get("portal"):"rakuten"};
 var metricLabel={perKg:"1kg単価",donation:"寄付額",rating:"評価"};
 function portalLabel(key){return PORTALS.filter(function(p){return p.key===key})[0].label}
 function metricVal(i){
