@@ -48,7 +48,12 @@ h2{font-size:20px;margin:0 0 12px;border-left:5px solid var(--accent);padding-le
 .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 14px;cursor:pointer;font-size:14px}
 .chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 select,input[type=search]{padding:6px 10px;border:1px solid var(--line);border-radius:8px;font-size:14px}
-.row{display:grid;grid-template-columns:44px 1fr auto;gap:12px;padding:14px 6px;border-bottom:1px solid var(--line);align-items:center}
+.row{display:grid;grid-template-columns:44px 84px 1fr auto;gap:12px;padding:14px 6px;border-bottom:1px solid var(--line);align-items:center}
+.thumb{width:84px;height:84px;position:relative;text-align:center}
+.thumb img{border-radius:8px}
+.bag{width:80px;height:80px;object-fit:cover;border-radius:8px}
+.bag-text{position:absolute;top:34px;left:0;width:84px;color:#c0392b;font-weight:900;font-size:12px;line-height:1.25;text-shadow:0 0 3px #fff,0 0 3px #fff}
+.bag-note{font-size:9px;color:var(--muted);line-height:1.2}
 .rank{width:38px;height:38px;border-radius:50%;background:#efe7d6;display:flex;align-items:center;justify-content:center;font-weight:900}
 .rank.r1{background:#f6d365}.rank.r2{background:#e3e6e8}.rank.r3{background:#e8b08a}
 .name{font-weight:800;font-size:16px}
@@ -68,7 +73,7 @@ a.btn.sub{background:#fff;color:var(--ink);border:1px solid var(--line);font-wei
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left}
 footer{color:var(--muted);font-size:13px;text-align:center;padding:30px 16px;border-top:1px solid var(--line)}
-@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.row{grid-template-columns:38px 1fr}.big{grid-column:2;text-align:left}}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.row{grid-template-columns:38px 84px 1fr}.big{grid-column:3;text-align:left}}
 #simulator input,#simulator select{font-size:18px;padding:8px 10px}
 #simulator label{font-size:16px}
 #simResult{font-size:20px;font-weight:700;color:var(--ink);margin:14px 0}
@@ -227,6 +232,8 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:30px 16px;bor
 <script>
 // データは items.csv で管理（品名,自治体,種類,重さkg,袋構成,楽天寄付額,楽天リンク,ふるなび寄付額,ふるなびリンク,さとふる寄付額,さとふるリンク,確認日）
 var items = [];
+var rakutenImages={};
+fetch("rakuten-images.json").then(function(r){return r.json()}).then(function(j){rakutenImages=j;if(items.length)render();}).catch(function(){});
 var PORTALS=[{key:"rakuten",label:"楽天"},{key:"furunavi",label:"ふるなび"},{key:"satofull",label:"さとふる"}];
 function parseCSV(text){
   var rows=[],row=[],cur="",q=false;
@@ -286,6 +293,17 @@ function renderStats(){
     '<div class="stat"><b>'+fmt(median)+'円/kg</b><small>中央値</small></div>'+
     '<div class="stat"><b>'+fmt(sorted[sorted.length-1])+'円/kg</b><small>最高の1kg単価</small></div>';
 }
+var BRAND_HUE={"コシヒカリ":0,"ゆめぴりか":210,"あきたこまち":120,"ひとめぼれ":280,"つや姫":45,"ヒノヒカリ":25,"さがびより":160,"はえぬき":90,"青天の霹靂":190,"新之助":240,"雪若丸":200,"ミルキークイーン":320,"いのちの壱":60,"サキホコレ":140,"だて正夢":300,"富富富":75};
+function thumbHtml(i){
+  var link=i.rakuten.link||"";
+  var pc="";
+  try{pc=new URL(link).searchParams.get("pc")||"";}catch(e){}
+  if(pc&&rakutenImages[pc])return '<div class="thumb">'+rakutenImages[pc]+'</div>';
+  var hue=BRAND_HUE[i.brand];
+  if(hue===undefined){var h=0;for(var k=0;k<(i.brand||i.name).length;k++)h=(h*31+(i.brand||i.name).charCodeAt(k))%360;hue=h;}
+  var label=(i.brand||"お米")+"<br>"+i.kg+"kg";
+  return '<div class="thumb"><img class="bag" src="rice-bag.webp" alt="" loading="lazy" style="filter:hue-rotate('+hue+'deg)"><div class="bag-text">'+label+'</div><div class="bag-note">※画像はイメージです</div></div>';
+}
 function render(){
   document.querySelectorAll("#portalFilters .chip").forEach(function(b){
     b.classList.toggle("on",b.dataset.portal===state.portal);
@@ -324,7 +342,7 @@ function render(){
       var label=p.label+"で見る"+(d.price?" "+fmt(d.price)+"円":"");
       return '<a class="btn'+(p.key===state.portal?" primary":" sub")+'" href="'+d.link+'" target="_blank" rel="nofollow sponsored noopener">'+label+'</a>';
     }).join(" ");
-    return '<div class="row"><div class="rank r'+(idx+1)+'">'+(idx+1)+'</div>'+
+    return '<div class="row"><div class="rank r'+(idx+1)+'">'+(idx+1)+'</div>'+thumbHtml(i)+
       '<div><div class="name">'+i.name+'</div>'+
       '<div class="meta"><span class="tag">'+i.kind+'</span><span class="tag">'+i.delivery+'</span>'+(i.year?'<span class="tag">'+i.year+'年産</span>':'')+i.city+'｜確認日 '+i.checked+(i.rating?'｜評価 '+i.rating.toFixed(2)+(i.reviews?'（'+fmt(i.reviews)+'件）':''):'')+(note?'｜<span class="portal-note">'+note+'</span>':'')+'</div>'+
       '<div class="nums">'+portalLabel(state.portal)+'寄付額 '+fmt(cur)+'円｜'+i.kg+'kg'+(i.bags?'（'+i.bags+'）':'')+
