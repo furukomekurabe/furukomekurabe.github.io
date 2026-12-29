@@ -406,13 +406,13 @@ document.getElementById("calcBtn").onclick=function(){
   var donated=Number(document.getElementById("donated").value)||0;
   var limit=estimateLimit(income,factor);
   var remain=Math.max(0,limit-donated);
-  state.maxPrice=remain;
+  state.maxPrice=remain;document.getElementById("maxPriceInput").value=remain;
   document.getElementById("simResult").innerHTML=
     "控除上限の目安：<b>"+fmt(limit)+"円</b>｜残り枠：<b>"+fmt(remain)+"円</b>"+
     "（自己負担2,000円で済む範囲の目安）。下のランキングは残り枠で買えるお米だけを表示しています。"+
     ' <button class="chip" id="clearBudget">絞り込みを解除</button>';
   document.getElementById("clearBudget").onclick=function(){
-    state.maxPrice=0;document.getElementById("simResult").innerHTML="";render();
+    state.maxPrice=0;document.getElementById("maxPriceInput").value="";document.getElementById("simResult").innerHTML="";render();
   };
   render();
   document.getElementById("ranking").scrollIntoView({behavior:"smooth"});
