@@ -73,7 +73,7 @@ a.btn.sub{background:#fff;color:var(--ink);border:1px solid var(--line);font-wei
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left}
 footer{color:var(--muted);font-size:13px;text-align:center;padding:30px 16px;border-top:1px solid var(--line)}
-@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.row{grid-template-columns:38px 84px 1fr}.big{grid-column:3;text-align:left}}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.row{grid-template-columns:84px 1fr;grid-template-areas:'rank content' 'thumb content' 'thumb big'}.rank{grid-area:rank;justify-self:center}.thumb{grid-area:thumb}.row>div:nth-child(3){grid-area:content}.big{grid-area:big;text-align:left}}
 #simulator input,#simulator select{font-size:18px;padding:8px 10px}
 #simulator label{font-size:16px}
 #simResult{font-size:20px;font-weight:700;color:var(--ink);margin:14px 0}
