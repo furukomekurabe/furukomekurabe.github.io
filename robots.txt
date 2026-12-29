@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://furukomekurabe.github.io/sitemap.xml
+Sitemap: https://furusato-kome.com/sitemap.xml
