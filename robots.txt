@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://furusato-kome.com/sitemap.xml
+Sitemap: https://furusato-kome.com/sitemap-genre.xml
