@@ -42,13 +42,16 @@ function renderChips(){
     kkSaveShow();renderChips();applyButtons();
   }});
 }
-// 各カードのボタン表示を本体と同じ規則で決める:
-// 表示対象＝選択中ポータル∩その品が持つポータル。空なら最安（＝その品の唯一のポータル）を表示。
+// 各カードのボタン表示ルール（最新仕様・本体と共通）:
+// 表示する価格ボタン ＝ ユーザーが選択したポータル（最大3つ）＋ その品の最安ポータル
+// （最安は選択に含まれていなくても必ず表示。最安が選択内にあれば重複表示しない）。
+// 未選択（初期状態）では最安のみ表示。
 function applyButtons(){
   document.querySelectorAll(".kk-list .row").forEach(function(card){
     var entries=(card.getAttribute("data-portals")||"").split(",").filter(Boolean);
     if(!entries.length)return;
-    var shown=kkShow.length?entries.filter(function(k){return kkShow.indexOf(k)>=0}):entries.slice();
+    var cheapest=card.getAttribute("data-cheapest")||"";
+    var shown=entries.filter(function(k){return kkShow.indexOf(k)>=0||k===cheapest});
     if(!shown.length)shown=entries.slice();
     card.querySelectorAll("[data-btnportal]").forEach(function(btn){
       btn.style.display=shown.indexOf(btn.getAttribute("data-btnportal"))>=0?"":"none";
@@ -147,6 +150,8 @@ function transform(t){
     card.setAttribute("data-price",price);
     card.setAttribute("data-rate",rate);
     card.setAttribute("data-portals",portal?portal:"");
+    // ジャンル側は1品＝1ポータル分の価格のみのため、そのポータルがそのまま最安ポータルになる
+    card.setAttribute("data-cheapest",portal?portal:"");
     card.innerHTML='<div class="rank">'+(idx+1)+'</div><div style="flex:1"><div class="name">'+esc(name)+'</div>'+
       (meta.length?'<div class="meta">'+esc(meta.join("｜"))+'</div>':"")+
       '<div class="nums">寄付額 '+esc(priceTxt)+"｜"+esc(unitLabel)+" "+esc(unitTxt)+'</div>'+
