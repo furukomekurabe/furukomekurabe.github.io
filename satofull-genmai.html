@@ -40,6 +40,16 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 })(window, document, "clarity", "script", "100ohjbpoev");
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ふるさと納税 玄米 1kg単価が安い順ランキング（さとふる）で一番安いのはどれですか？", "acceptedAnswer": {"@type": "Answer", "text": "茨城県取手市の「コシヒカリ玄米 5kg」です。さとふるの寄付額5,500円・5kgで、1kg単価は1,100円でした（確認日：2026-12-29）。このページの掲載11品の1kg単価の中央値は2,000円です。"}}, {"@type": "Question", "name": "玄米の特徴は？", "acceptedAnswer": {"@type": "Answer", "text": "玄米は精米していないため食物繊維やビタミンB群を含みます。炊飯に浸水時間が長めに必要で、食感はしっかりめです。家庭用精米機で精米して食べる人もいます。単価は精米より安めに出ることがあります。"}}, {"@type": "Question", "name": "このランキングの順位はどうやって決めていますか？", "acceptedAnswer": {"@type": "Answer", "text": "順位は1kg単価（さとふるの寄付額÷容量）の安い順です。掲載しているのは、寄付額が固定価格で容量が1つに定まる品だけです。容量が選べる商品は、表示価格と容量がずれる恐れがあるため対象にしていません。順位はアフィリエイト報酬の有無で変えることはありません。"}}, {"@type": "Question", "name": "価格はいつ確認したものですか？", "acceptedAnswer": {"@type": "Answer", "text": "このページの価格の最終確認日は2026-12-29です。こめくらべでは毎週月曜に全品の価格を再確認し、終了した品は除外しています。寄付額や在庫は変動するため、申込前に各ポータルの商品ページでもご確認ください。"}}]}</script>
+<style>
+.kk-chips{margin:12px 0 4px}
+.kk-chips-label{display:block;font-size:12px;color:#7a7264;margin-bottom:6px}
+.kk-chip{border:1px solid #d8cfc0;background:#fff;border-radius:999px;padding:5px 14px;cursor:pointer;font-size:14px;margin:0 6px 6px 0;color:#2b2620;font-family:inherit}
+.kk-chip.on{background:#b5541e;color:#fff;border-color:#b5541e}
+.kk-min{background:#c0392b;color:#fff;font-size:10px;font-weight:700;border-radius:3px;padding:1px 5px;margin-left:5px}
+.btn.primary .kk-min{background:#fff;color:#c0392b}
+.kk-more{display:inline-block;padding:7px 12px;border-radius:8px;background:#f0e9dc;color:#333;border:0;font-size:13px;margin:6px 6px 0 0;cursor:pointer;font-family:inherit}
+@media(max-width:720px){.kk-chip{font-size:13px;padding:5px 11px}}
+</style>
 </head><body>
 <style>
 .kk-hd{background:#fff;border-bottom:3px solid #c0392b;padding:12px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -65,6 +75,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 <div class="freshness-bar"><b>526品</b>を毎週チェック｜最終確認日：<b>2026年12月28日</b>｜楽天・ふるなび・さとふる横断比較</div>
 <p class="note">さとふるで寄付できるお米を重さと寄付額で比べたランキングです。 価格は各商品ページで確認した時点のものです。PRを含みます。</p>
 <div class="tip"><b>選び方のコツ</b><br>玄米は白米より日持ちし、栄養価も高いのが特徴です。家庭用精米機で精米する人や玄米食の人向けに、1kg単価で比べています。</div>
+<div id="kkPortalChips" class="kk-chips"></div>
 <div id="list">読み込み中…</div>
 <p class="note">他の目的別：<a href="satofull-20kg.html">米 20kg 安い順ランキング</a>｜<a href="satofull-10kg.html">米 10kg 1kg単価が安い順ランキング</a>｜<a href="satofull-5kg.html">米 5kg 1kg単価が安い順ランキング</a>｜<a href="satofull-15kg.html">米 15kg 1kg単価が安い順ランキング</a>｜<a href="satofull-10000yen.html">寄付1万円で買えるお米</a>｜<a href="satofull-20000yen.html">寄付2万円台で買えるお米</a>｜<a href="satofull-30000yen.html">寄付3万円台で買えるお米</a>｜<a href="satofull-teiki.html">お米の定期便 1kg単価が安い順ランキング</a>｜<a href="satofull-musenmai.html">無洗米 1kg単価が安い順ランキング</a>｜<a href="index.html">トップへ戻る</a></p>
 <p class="note">※一部の返礼品はイメージ画像で表示しています。返礼品の写真は各ポータルサイトの商品ページでもご確認ください。</p>
@@ -80,9 +91,63 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 <script src="thumbs.js"></script><script>
 var PORTAL="satofull",FILTER={"keyword":"玄米"};
 var PORTALS=[{key:"rakuten",label:"楽天",price:6,link:7},{key:"furunavi",label:"ふるなび",price:8,link:9},{key:"satofull",label:"さとふる",price:10,link:11},{key:"choice",label:"ふるさとチョイス",price:18,link:19}];
+var KK_SHOW_KEY="kk_show_portals_v1";
+var kkShow=[];try{kkShow=JSON.parse(localStorage.getItem(KK_SHOW_KEY)||"[]")}catch(e){kkShow=[]}
+if(!Array.isArray(kkShow))kkShow=[];
+kkShow=kkShow.filter(function(k){return PORTALS.some(function(p){return p.key===k})});
+if(kkShow.length>3)kkShow=kkShow.slice(0,3);
+var kkText=null;
+function kkSaveShow(){try{localStorage.setItem(KK_SHOW_KEY,JSON.stringify(kkShow))}catch(e){}}
+function kkRenderChips(){
+  var box=document.getElementById("kkPortalChips");if(!box)return;
+  box.innerHTML='<span class="kk-chips-label">表示ポータル（最大3つまで・選ばない場合は最安だけ表示します）</span>'+PORTALS.map(function(p){
+    var on=kkShow.indexOf(p.key)>=0;
+    return '<button type="button" class="kk-chip'+(on?" on":"")+'" data-kkportal="'+p.key+'">'+p.label+'</button>';
+  }).join("");
+  box.querySelectorAll("[data-kkportal]").forEach(function(b){b.onclick=function(){
+    var k=b.getAttribute("data-kkportal"),ix=kkShow.indexOf(k);
+    if(ix>=0)kkShow.splice(ix,1);
+    else{if(kkShow.length>=3){alert("表示できるポータルは最大3つまでです。先にどれかを外してください。");return}kkShow.push(k)}
+    kkSaveShow();kkRenderChips();if(kkText!==null)kkDraw();
+  }});
+}
+function kkNum(v){var n=Number(String(v).replace(/,/g,""));return isFinite(n)?n:0}
+function kkBtn(p,r,minP){
+  var pv=kkNum(r[p.price]);
+  var isMin=pv&&pv===minP;
+  return '<a class="btn '+(isMin?"primary":"sub")+'" href="'+r[p.link]+'" target="_blank" rel="nofollow sponsored noopener">'+p.label+"で見る"+(pv?" "+fmt(pv)+"円":"")+(isMin?'<span class="kk-min">最安</span>':"")+"</a>";
+}
+function kkBtns(r){
+  var entries=PORTALS.filter(function(p){return r[p.link]});
+  if(!entries.length)return "";
+  var priced=entries.filter(function(p){return kkNum(r[p.price])}).map(function(p){return kkNum(r[p.price])});
+  var minP=priced.length?Math.min.apply(null,priced):0;
+  var cheap=entries.filter(function(p){return kkNum(r[p.price])&&kkNum(r[p.price])===minP})[0]||entries[0];
+  var showKeys=kkShow.length?kkShow:[cheap.key];
+  var shown=entries.filter(function(p){return showKeys.indexOf(p.key)>=0});
+  if(!shown.length)shown=[cheap];
+  var html=shown.map(function(p){return kkBtn(p,r,minP)}).join("");
+  if(entries.length>shown.length){
+    html+='<button type="button" class="kk-more" data-kkmore>全ポータルを見る</button><span class="kk-all" style="display:none">'+entries.map(function(p){return kkBtn(p,r,minP)}).join("")+"</span>";
+  }
+  return html;
+}
+function kkAttachMore(){
+  document.querySelectorAll("#list [data-kkmore]").forEach(function(b){b.onclick=function(){
+    var d=b.nextElementSibling;if(!d)return;
+    var open=d.style.display!=="none";
+    d.style.display=open?"none":"";
+    b.textContent=open?"全ポータルを見る":"閉じる";
+  }});
+}
+kkRenderChips();
+
 function parseCSV(t){var rows=[],row=[],cur="",q=false;for(var i=0;i<t.length;i++){var c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){cur+='"';i++}else q=false}else cur+=c}else if(c=='"')q=true;else if(c==","){row.push(cur);cur=""}else if(c=="\n"){row.push(cur);rows.push(row);row=[];cur=""}else if(c!="\r")cur+=c}if(cur!==""||row.length){row.push(cur);rows.push(row)}return rows}
 function fmt(n){return Math.round(n).toLocaleString("ja-JP")}
-komeWait().then(function(){return fetch("items.csv")}).then(function(r){return r.text()}).then(function(text){
+komeWait().then(function(){return fetch("items.csv")}).then(function(r){return r.text()}).then(function(text){kkText=text;kkDraw();}).catch(function(){document.getElementById("list").innerHTML='<p class="note">データを読み込めませんでした。</p>'});
+function kkDraw(){
+kkRenderChips();
+var text=kkText;
  var rows=parseCSV(text).slice(1).filter(function(r){return r[0]});
  var me=PORTALS.filter(function(p){return p.key===PORTAL})[0];
  var list=rows.filter(function(r){
@@ -99,13 +164,14 @@ komeWait().then(function(){return fetch("items.csv")}).then(function(r){return r
  document.getElementById("list").innerHTML=list.length?list.map(function(r,idx){
    var price=Number(r[me.price]),kg=Number(r[3]);
    var ordered=PORTALS.slice().sort(function(a,b){return (b.key===PORTAL)-(a.key===PORTAL)});
-   var btns=ordered.map(function(p){return r[p.link]?'<a class="btn '+(p.key===PORTAL?"primary":"sub")+'" href="'+r[p.link]+'" target="_blank" rel="nofollow sponsored noopener">'+p.label+"で見る"+(r[p.price]?" "+fmt(r[p.price])+"円":"")+"</a>":""}).join("");
+   var btns=kkBtns(r);
    return '<div class="row"><div class="rank">'+(idx+1)+'</div>'+komeThumb(r)+'<div style="flex:1"><div class="name">'+r[0]+'</div>'+
    '<div class="meta">'+r[1]+"｜"+r[2]+(r[15]?"｜"+r[15]+"年産":"")+(r[13]?"｜評価 "+Number(r[13]).toFixed(2)+(r[14]?"（"+fmt(r[14])+"件）":""):"")+"｜確認日 "+r[12]+'</div>'+
    '<div class="nums">'+me.label+"寄付額 "+fmt(price)+"円｜"+kg+"kg｜1kg単価 "+fmt(price/kg)+"円｜1万円あたり "+(kg/price*10000).toFixed(1)+"kg</div>"+
    "<div>"+btns+"</div></div></div>";
  }).join(""):'<p class="note">該当する返礼品がありません。</p>';
-}).catch(function(){document.getElementById("list").innerHTML='<p class="note">データを読み込めませんでした。</p>'});
+ kkAttachMore();
+}
 </script><script src="freshness.js" defer></script><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script><style>
 .kk-ft{background:#fff;border-top:3px solid #c0392b;margin-top:40px;padding:24px 16px 28px;color:#2b2620;font-size:13px;line-height:1.8}
 .kk-ft-in{max-width:960px;margin:0 auto}
