@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ふるさと納税 飲み物 1L単価ランキング（山梨県）｜のみものくらべ（仮）</title>
+<meta name="description" content="ふるさと納税の飲み物（水・お茶・炭酸水・ジュースなどノンアルコール飲料）を、寄付額÷総容量の1L単価で安い順に比較するランキング。ふるなび掲載品のうち固定価格で容量が一意に定まる品のみ掲載。">
+<link rel="canonical" href="https://furusato-kome.com/nomimono/pref-yamanashi.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://furusato-kome.com/nomimono/pref-yamanashi.html">
+<meta property="og:title" content="ふるさと納税 飲み物 1L単価ランキング（山梨県）｜のみものくらべ（仮）">
+<meta property="og:description" content="ふるさと納税の飲み物（水・お茶・炭酸水・ジュースなどノンアルコール飲料）を、寄付額÷総容量の1L単価で安い順に比較するランキング。ふるなび掲載品のうち固定価格で容量が一意に定まる品のみ掲載。">
+<meta property="og:image" content="https://furusato-kome.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+body{font-family:sans-serif;margin:0;padding:16px;max-width:1000px;margin:auto;color:#222;background:#fff}
+h1{font-size:1.4rem} table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border:1px solid #ccc;padding:6px 8px;text-align:left} th{background:#eef4fb}
+td.num,th.num{text-align:right} .note{background:#f7f7f7;border:1px solid #ddd;padding:12px;margin:16px 0;font-size:.9rem}
+.pr{border:1px solid #e0a800;background:#fffbe6;padding:10px;font-size:.85rem}
+a{color:#06c} footer{margin-top:32px;font-size:.85rem;color:#555;border-top:1px solid #ddd;padding-top:12px}
+@media(max-width:600px){table{font-size:.78rem} th,td{padding:4px}}
+</style>
+<!-- analytics:ga4-clarity -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PBCDK5X8GF"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-PBCDK5X8GF');
+</script>
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){
+c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "100ohjbpoev");
+</script>
+</head>
+<body>
+<p class="pr">【PR】本ページはアフィリエイト広告（ふるなび等へのリンク）を含む場合があります。寄付額・評価は確認日時点のものです。</p>
+<h1>ふるさと納税 飲み物 1L単価ランキング（山梨県）</h1>
+<p>水・お茶・炭酸水・ジュース等のノンアルコール飲料を対象に、<strong>1L単価（寄付額 ÷ 総容量L）</strong>が安い順に並べています。お酒（酒・アルコールカテゴリ）は対象外で、ノンアルコール飲料のみを含みます。データ出典はふるなびのみです。</p>
+
+<div class="note">
+<h2>掲載基準と計算方法</h2>
+<ul>
+<li><strong>固定価格のみ：</strong>商品ページに表示される価格（productPrice）が検索APIの最低寄付額（LowerAmount）と一致する品だけを掲載しています。一致しない品・容量選択式の品は掲載していません。</li>
+<li><strong>容量が一意な品のみ：</strong>総容量（ml）が商品名または内容量（InternalCapacity）から一意に定まる品だけを掲載しています。推測で容量を埋めた品はありません。</li>
+<li><strong>計算式：</strong>1L単価 ＝ 寄付額（円） ÷ 総容量（L）。総容量（ml）＝ 1本あたり容量 × 本数。定期便は総量が取れる場合のみ対象です。</li>
+<li><strong>確認日：</strong>2026-12-30（価格・容量はこの日に確認）</li>
+<li><strong>単価種別：</strong>本ランキングは全品「1L単価」で統一しています（CSVの単価種別列＝「1L」）。</li>
+</ul>
+</div>
+
+<p id="status">読み込み中…</p>
+<table>
+<thead><tr><th>順位</th><th>品名</th><th>自治体</th><th class="num">総容量</th><th class="num">本数</th><th class="num">寄付額</th><th class="num">1L単価</th><th class="num">評価</th><th class="num">レビュー件数</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+
+<script>
+// CSV parser (handles quoted fields)
+function parseCSV(text){
+  const rows=[]; let row=[], cur='', q=false;
+  text=text.replace(/^\uFEFF/,'');
+  for(let i=0;i<text.length;i++){ const c=text[i];
+    if(q){ if(c=='"'){ if(text[i+1]=='"'){cur+='"'; i++;} else q=false; } else cur+=c; }
+    else if(c=='"') q=true;
+    else if(c==','){ row.push(cur); cur=''; }
+    else if(c=='\n'){ row.push(cur); rows.push(row); row=[]; cur=''; }
+    else if(c!='\r') cur+=c;
+  }
+  if(cur!==''||row.length){ row.push(cur); rows.push(row); }
+  return rows.filter(r=>r.length>1);
+}
+fetch('items.csv').then(r=>r.text()).then(text=>{
+  const rows=parseCSV(text); const head=rows[0]; const idx={};
+  head.forEach((h,i)=>idx[h]=i);
+  const items=rows.slice(1).map(r=>({
+    name:r[idx['品名']], muni:r[idx['自治体']], pref:r[idx['都道府県']],
+    total:+r[idx['総容量ml']], bottles:r[idx['本数']], amount:+r[idx['寄付額']],
+    link:r[idx['リンク']], rate:r[idx['評価']], reviews:r[idx['レビュー件数']]
+  })).filter(x=>x.total>0 && x.amount>0 && x.pref==='山梨県');
+  items.forEach(x=>x.unit=x.amount/(x.total/1000));
+  items.sort((a,b)=>a.unit-b.unit);
+  document.getElementById('status').textContent='掲載 '+items.length+'品（1L単価の安い順・確認日 2026-12-30）';
+  document.getElementById('rows').innerHTML=items.map((x,i)=>
+    '<tr><td>'+(i+1)+'</td><td><a href="'+x.link+'" rel="nofollow sponsored noopener" target="_blank">'+x.name.replace(/</g,'&lt;')+'</a></td><td>'+x.pref+' '+x.muni+'</td><td class="num">'+(x.total/1000).toLocaleString()+'L</td><td class="num">'+(x.bottles||'-')+'</td><td class="num">'+x.amount.toLocaleString()+'円</td><td class="num"><strong>'+Math.round(x.unit).toLocaleString()+'円/L</strong></td><td class="num">'+(x.rate||'-')+'</td><td class="num">'+(x.reviews||'0')+'</td></tr>'
+  ).join('');
+}).catch(e=>{ document.getElementById('status').textContent='items.csvの読み込みに失敗しました。ローカルで開く場合は簡易サーバー経由で表示してください（例: python3 -m http.server）。'; });
+</script>
+
+<p><a href="prefs.html">都道府県別一覧へ戻る</a> ／ <a href="./">飲み物ランキング全体へ</a></p>
+<footer>
+<p>運営者情報：運営「こめくらべ管理人」／連絡先：komekurabe.info@gmail.com</p>
+<p>姉妹サイト：お米専門の単価比較サイト <a href="https://furusato-kome.com/">こめくらべ（https://furusato-kome.com/）</a></p>
+<p>本ページの情報は確認日時点のものです。最新の寄付額・在庫はリンク先のふるなび商品ページでご確認ください。</p>
+</footer>
+</body>
+</html>
