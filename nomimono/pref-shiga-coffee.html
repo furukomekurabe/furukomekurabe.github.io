@@ -36,10 +36,65 @@ t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
 y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 })(window, document, "clarity", "script", "100ohjbpoev");
 </script>
+
+<style>
+/* kk-ui: 本体サイトと共通の画面構成 */
+body{background:#faf7f0}
+.kk-hd{background:#fff;border-bottom:3px solid #c0392b;padding:12px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:none}
+.kk-logo{font-size:24px;font-weight:900;letter-spacing:.05em}
+.kk-logo a{color:#2b2620;text-decoration:none}
+.kk-logo span{color:#c0392b}
+.kk-logo img{vertical-align:-6px;border-radius:8px;margin-right:8px}
+.kk-chk{display:none}
+.kk-burger{display:none;margin-left:auto;font-size:22px;line-height:1;cursor:pointer;padding:6px 12px;border:1px solid #e8e0d0;border-radius:8px;background:#fff;color:#2b2620}
+.kk-nav{margin-left:auto;display:flex;gap:16px;flex-wrap:wrap}
+.kk-nav a{color:#2b2620;text-decoration:none;font-size:14px;font-weight:700}
+@media(max-width:720px){.kk-burger{display:block}.kk-nav{display:none;width:100%;flex-direction:column;gap:0;margin-left:0}.kk-nav a{padding:11px 4px;border-top:1px solid #e8e0d0}.kk-chk:checked~.kk-nav{display:flex}}
+.kk-h1{font-size:1.5rem;line-height:1.4;margin:0 0 8px}
+@media(max-width:640px){.kk-h1{font-size:20px}}
+.freshness-bar{background:#eef4ee;border:1px solid #cfe0d2;color:#2f5d3e;border-radius:8px;padding:7px 12px;margin:10px 0;font-size:13px;text-align:center}
+.freshness-bar b{color:#3e7c4f}
+@media(max-width:640px){.freshness-bar{font-size:12px;line-height:1.6}}
+.kk-chips,.kk-sort{margin:12px 0 4px}
+.kk-chips-label{display:block;font-size:12px;color:#7a7264;margin-bottom:6px}
+.kk-chip{border:1px solid #d8cfc0;background:#fff;border-radius:999px;padding:5px 14px;cursor:pointer;font-size:14px;margin:0 6px 6px 0;color:#2b2620;font-family:inherit}
+.kk-chip.on{background:#b5541e;color:#fff;border-color:#b5541e}
+.kk-min{background:#c0392b;color:#fff;font-size:10px;font-weight:700;border-radius:3px;padding:1px 5px;margin-left:5px}
+.btn.primary .kk-min{background:#fff;color:#c0392b}
+@media(max-width:720px){.kk-chip{font-size:13px;padding:5px 11px}}
+.kk-list{margin:6px 0 18px}
+.row{display:flex;gap:12px;background:#fff;border:1px solid #e5ddcf;border-radius:12px;padding:14px;margin-bottom:10px;align-items:center}
+.rank{font-weight:700;font-size:20px;width:34px;text-align:center}
+.name{font-weight:600}.meta{font-size:13px;color:#777}.nums{font-size:13px;margin-top:4px}
+.btn{display:inline-block;padding:7px 12px;border-radius:8px;text-decoration:none;font-size:13px;margin:6px 6px 0 0}
+.primary{background:#b5541e;color:#fff}.sub{background:#f0e9dc;color:#333}
+@media(max-width:640px){.row{padding:10px;gap:8px}.name{font-size:17px}.meta{font-size:11px}.nums{display:none}.btn{padding:3px 5px;font-size:12px}}
+.kk-ft{background:#fff;border-top:3px solid #c0392b;margin-top:40px;padding:24px 16px 28px;color:#2b2620;font-size:13px;line-height:1.8;max-width:none}
+.kk-ft-in{max-width:960px;margin:0 auto}
+.kk-ft-name{font-size:19px;font-weight:900;letter-spacing:.05em}
+.kk-ft-name span{color:#c0392b}
+.kk-ft-nav{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0}
+.kk-ft-nav a{color:#2b2620;text-decoration:none;font-weight:700}
+.kk-ft .kk-ft-note{color:#7a7264;font-size:12px;margin:6px 0}
+.kk-ft-orig{color:#7a7264;font-size:12px;margin:6px 0}
+</style>
+
+<style>
+/* kk-ui: 本文に余白があるテンプレート向けの全幅調整 */
+.kk-hd{margin:-16px -16px 16px}
+.kk-ft{margin-left:-16px;margin-right:-16px;margin-bottom:-16px}
+</style>
 </head>
 <body>
+<header class="kk-hd">
+  <div class="kk-logo"><a href="index.html"><img src="/favicon.svg?v=2" alt="" width="32" height="32">のみもの<span>くらべ</span></a></div>
+  <input type="checkbox" id="kk-chk" class="kk-chk">
+  <label class="kk-burger" for="kk-chk" aria-label="メニューを開く">☰</label>
+  <nav class="kk-nav"><a href="index.html">ランキング</a><a href="prefs.html">県別ランキング</a><a href="https://furusato-kome.com/">お米のこめくらべ</a><a href="https://furusato-kome.com/contact.html">お問い合わせ</a></nav>
+</header>
 <p class="pr">【PR】本ページはアフィリエイト広告（ふるなび等へのリンク）を含む場合があります。寄付額・評価は確認日時点のものです。</p>
 <h1>ふるさと納税 滋賀県の飲み物 コーヒー 1L単価ランキング</h1>
+<div class="freshness-bar"><b>889品</b>を毎週チェック｜最終確認日：<b>2026年12月30日</b>｜ふるなび・さとふる・ふるさとチョイスの掲載品を比較</div>
 <p>滋賀県の飲み物のうち<strong>コーヒー</strong>だけを集めた特集です。全5品を、<strong>1L単価（寄付額 ÷ 総容量L）</strong>が安い順に並べています。お酒（酒・アルコールカテゴリ）は対象外で、ノンアルコール飲料のみを含みます。データ出典はふるなびのみです。</p>
 
 <div class="note">
@@ -94,10 +149,18 @@ fetch('items.csv').then(r=>r.text()).then(text=>{
 </script>
 
 <p><a href="./">飲み物ランキング全体へ戻る</a> ／ <a href="prefs.html">都道府県別 飲み物ランキング一覧</a></p>
-<footer>
-<p>運営者情報：運営「こめくらべ管理人」／連絡先：komekurabe.info@gmail.com</p>
+<footer class="kk-ft">
+  <div class="kk-ft-in">
+    <div class="kk-ft-name">のみもの<span>くらべ</span></div>
+    <nav class="kk-ft-nav"><a href="index.html">ランキング</a><a href="prefs.html">県別ランキング</a><a href="https://furusato-kome.com/">こめくらべ（お米専門）</a><a href="https://furusato-kome.com/about.html">サイト情報</a><a href="https://furusato-kome.com/contact.html">お問い合わせ</a></nav>
+    <p class="kk-ft-note">本サイトに掲載している価格・在庫状況は確認時点のものです。最新の情報は各ポータルの商品ページでご確認ください。本サイトにはアフィリエイト広告（PR）が含まれます。</p>
+    <div class="kk-ft-orig"><p>運営者情報：運営「こめくらべ管理人」／連絡先：komekurabe.info@gmail.com</p>
 <p>姉妹サイト：お米専門の単価比較サイト <a href="https://furusato-kome.com/">こめくらべ（https://furusato-kome.com/）</a></p>
-<p>本ページの情報は確認日時点のものです。最新の寄付額・在庫はリンク先のふるなび商品ページでご確認ください。</p>
+<p>本ページの情報は確認日時点のものです。最新の寄付額・在庫はリンク先のふるなび商品ページでご確認ください。</p></div>
+    <p class="kk-ft-note">運営：こめくらべ管理人｜© 2026 のみものくらべ</p>
+  </div>
 </footer>
+<script src="genre-ui.js" defer></script><script src="freshness.js" defer></script>
+<!-- kk-ui:v1 -->
 </body>
 </html>
