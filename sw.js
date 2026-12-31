@@ -1,5 +1,5 @@
-const CACHE = 'komekurabe-v10';
-const CORE = ['./', './index.html', './items.csv', './freshness.js', './rice-bag.webp', './rakuten-images.json', './favicon.svg', './icon-192.png', './icon-512.png', './manifest.webmanifest'];
+const CACHE = 'komekurabe-v11';
+const CORE = ['./', './index.html', './items.json', './freshness.json', './freshness.js', './rice-bag.webp', './rakuten-images.json', './favicon.svg', './icon-192.png', './icon-512.png', './manifest.webmanifest'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
