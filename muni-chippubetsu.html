@@ -138,7 +138,7 @@ kkRenderChips();
 function parseCSV(t){var rows=[],row=[],cur="",q=false;for(var i=0;i<t.length;i++){var c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){cur+='"';i++}else q=false}else cur+=c}else if(c=='"')q=true;else if(c==","){row.push(cur);cur=""}else if(c=="\n"){row.push(cur);rows.push(row);row=[];cur=""}else if(c!="\r")cur+=c}if(cur!==""||row.length){row.push(cur);rows.push(row)}return rows}
 function fmt(n){return Math.round(n).toLocaleString("ja-JP")}
 function minPrice(r){var ps=PORTALS.filter(function(p){return r[p.price]&&r[p.link]}).map(function(p){return Number(r[p.price])});return ps.length?Math.min.apply(null,ps):0}
-komeWait().then(function(){return fetch("items.csv")}).then(function(r){return r.text()}).then(function(text){kkText=text;kkDraw();}).catch(function(){document.getElementById("list").innerHTML='<p class="note">データを読み込めませんでした。</p>'});
+komeWait().then(function(){return fetch("data/muni-chippubetsu.csv")}).then(function(r){return r.text()}).then(function(text){kkText=text;kkDraw();}).catch(function(){document.getElementById("list").innerHTML='<p class="note">データを読み込めませんでした。</p>'});
 function kkDraw(){
 kkRenderChips();
 var text=kkText;
