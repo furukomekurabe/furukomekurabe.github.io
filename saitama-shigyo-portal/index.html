@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>埼玉士業ポータル｜東武東上線沿線の弁理士・社会保険労務士事務所</title>
+<meta name="description" content="埼玉県・東武東上線沿線（川越・志木・朝霞・富士見・ふじみ野・新座・和光・坂戸・鶴ヶ島・東松山）の弁理士（特許事務所）と社会保険労務士事務所を、公開情報をもとに掲載するポータルサイトです。">
+<style>
+:root{--ink:#1f2937;--muted:#6b7280;--line:#e5e7eb;--accent:#1d4ed8;--accent-bg:#eff6ff;--chip:#f3f4f6}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:var(--ink);background:#fafafa;line-height:1.7}
+header.site{background:#fff;border-bottom:1px solid var(--line)}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header.site .wrap{padding-top:20px;padding-bottom:16px}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--muted);font-size:13px;margin:0}
+.hero{background:var(--accent-bg);border-bottom:1px solid var(--line)}
+.hero .wrap{padding-top:16px;padding-bottom:16px}
+.hero p{margin:0;font-size:14px}
+.controls{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;margin:18px 0}
+.controls label{font-size:12px;color:var(--muted);display:block;margin-bottom:4px}
+.controls input[type=search]{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips button{border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer}
+.chips button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.row>div{flex:1;min-width:200px}
+.count{font-size:13px;color:var(--muted);margin:6px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;cursor:pointer;text-align:left;width:100%;font:inherit}
+.card:hover{border-color:var(--accent)}
+.card .tag{display:inline-block;font-size:11px;background:var(--accent-bg);color:var(--accent);border-radius:4px;padding:1px 7px;margin-bottom:6px}
+.card h3{margin:0 0 4px;font-size:16px}
+.card p{margin:2px 0;font-size:13px;color:var(--muted)}
+section.block{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;margin:18px 0}
+section.block h2{font-size:17px;margin:0 0 8px}
+section.block p,section.block li{font-size:14px}
+footer{color:var(--muted);font-size:12px;padding:20px 0 34px}
+dialog{border:1px solid var(--line);border-radius:12px;max-width:520px;width:92vw;padding:0}
+dialog .d-body{padding:20px}
+dialog h3{margin:0 0 8px;font-size:18px}
+dialog table{border-collapse:collapse;width:100%;font-size:14px}
+dialog th{text-align:left;color:var(--muted);font-weight:normal;padding:5px 8px 5px 0;white-space:nowrap;vertical-align:top}
+dialog td{padding:5px 0}
+dialog .d-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+dialog .d-actions a, dialog .d-actions button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 14px;font-size:14px;text-decoration:none;color:var(--accent);cursor:pointer}
+.src{font-size:12px;color:var(--muted)}
+@media (max-width:560px){h1{font-size:19px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<h1>埼玉士業ポータル</h1>
+<p class="sub">東武東上線沿線の弁理士・社会保険労務士事務所ガイド（埼玉県内10市・39事務所）</p>
+</div></header>
+<div class="hero"><div class="wrap">
+<p>川越・志木・朝霞・富士見・ふじみ野・新座・和光・坂戸・鶴ヶ島・東松山エリアの弁理士（特許事務所）と社会保険労務士事務所を、公開情報をもとに掲載しています。事務所名・市名・駅名で探せます。</p>
+</div></div>
+<main class="wrap">
+<div class="controls">
+<label for="q">キーワード検索（事務所名・代表者名・駅名など）</label>
+<input type="search" id="q" placeholder="例：ヤマト、川越、志木駅">
+<div class="row" style="margin-top:10px">
+<div><label>士業で絞り込み</label><div class="chips" id="typeChips"></div></div>
+<div><label>市で絞り込み</label><div class="chips" id="cityChips"></div></div>
+</div>
+</div>
+<p class="count" id="count"></p>
+<div class="grid" id="grid"></div>
+
+<section class="block">
+<h2>地域で探している方は、今もいます</h2>
+<p>検索ボリュームの実測（aramakijake.jp、2026年12月調査、Yahoo!＋Google合計）では、「埼玉 社労士」は月390回、「川越市 税理士」は月170回、「志木市 税理士」は月30回といった検索が実際にあります。決して大きな数字ではありませんが、「近くの事務所に頼みたい」と思って探している方の検索です。</p>
+<p>また沿線の小規模市では、公開情報で公式サイトが確認できない社労士事務所が6〜8割にのぼる地域もありました（2026年12月の公開情報確認に基づく傾向）。本ポータルは、そうした事務所も含めて地域の事務所情報を一覧できるようにすることを目的としています。</p>
+</section>
+
+<section class="block">
+<h2>掲載事務所の方へ（修正・削除のご案内）</h2>
+<p>掲載情報は、士業会の公開名簿・弁理士ポータル・電話帳等の公開情報のみをもとに作成しています。情報の正確さには努めていますが、移転・変更等により実際の情報と異なる場合があります。</p>
+<p>掲載内容の修正や削除をご希望の場合は、その旨をお知らせください。確認のうえ速やかに対応します。（受付窓口は現在準備中です。本ページのご案内をもって代えさせていただきます。）</p>
+<p class="src">出典：弁理士ポータル（日本弁理士会の公開情報に基づく市別一覧）、埼玉県社会保険労務士会の公開検索・支部名簿、埼玉SR経営労務センター公開名簿、企業データベース・電話帳等の公開情報（2026年12月31日時点の確認）。なお、日本弁理士会の公式検索「弁理士ナビ」は営業・勧誘目的の二次利用が規約で禁止されているため、本ポータルの情報源には使用していません。</p>
+</section>
+
+<section class="block">
+<h2>事務所ホームページ制作モニターのご案内</h2>
+<p>本ポータルでは、掲載事務所の方を対象に、事務所ホームページ制作のモニターを募集しています（先着5件）。</p>
+<ul>
+<li>制作費 20,000円（モニター価格）。標準7ページ構成（トップ／業務案内／料金／プロフィール／事務所概要・アクセス／お問い合わせ／プライバシーポリシー）</li>
+<li>公開前の確認時点でご納得いただけない場合は、手付金を含め全額返金します（その代わり、改善のため不満点をお聞かせいただく30分ほどのお時間を頂戴します）</li>
+<li>保守は月5,000円（文言修正の受付を含みます）。方式は静的サイト＋マネージドホスティングで、更新停止による乗っ取り等のリスクが小さい仕組みです</li>
+</ul>
+<p>詳細は、ポータル運営からのご案内資料をご覧ください。</p>
+</section>
+</main>
+<footer><div class="wrap">
+埼玉士業ポータル（試作公開中）｜掲載情報は公開情報に基づきます。最新情報は各事務所へ直接ご確認ください。
+</div></footer>
+
+<dialog id="dlg"><div class="d-body">
+<h3 id="d-name"></h3>
+<table>
+<tr><th>士業</th><td id="d-type"></td></tr>
+<tr><th>代表者</th><td id="d-person"></td></tr>
+<tr><th>所在地</th><td id="d-address"></td></tr>
+<tr><th>最寄り駅</th><td id="d-station"></td></tr>
+<tr><th>電話番号</th><td id="d-phone"></td></tr>
+<tr><th>出典</th><td id="d-source" class="src"></td></tr>
+</table>
+<div class="d-actions">
+<a id="d-tel" href="#">電話する</a>
+<a id="d-map" href="#" target="_blank" rel="noopener">Googleマップで見る</a>
+<button id="d-close" type="button">閉じる</button>
+</div>
+</div></dialog>
+
+<script>
+const OFFICES = [{"id": "matsui", "type": "弁理士", "name": "松井特許事務所", "person": null, "city": "富士見市", "station": "鶴瀬駅／みずほ台駅", "address": "埼玉県富士見市鶴馬3-19-17", "phone": "049-253-2715", "source": "電話帳等の公開情報"}, {"id": "kubo", "type": "弁理士", "name": "久保特許商標事務所", "person": "久保典子", "city": "富士見市", "station": "みずほ台駅", "address": "埼玉県富士見市東みずほ台2-27-9 ヴィラ川村2 A-1", "phone": null, "source": "弁理士ポータル（日本弁理士会の公開情報に基づく市別一覧）"}, {"id": "wada", "type": "弁理士", "name": "和田内外特許事務所", "person": "和田諭", "city": "富士見市", "station": "鶴瀬駅", "address": "埼玉県富士見市鶴瀬西2-8-7-305", "phone": null, "source": "弁理士ポータル（日本弁理士会の公開情報に基づく市別一覧）"}, {"id": "ishii", "type": "弁理士", "name": "石井国際特許事務所", "person": "石井秀和", "city": "志木市", "station": "志木駅", "address": "埼玉県志木市柏町4-5-32", "phone": null, "source": "弁理士ポータル（日本弁理士会の公開情報に基づく市別一覧）"}, {"id": "yamato", "type": "弁理士", "name": "ヤマト弁理士法人", "person": "小林生央", "city": "志木市", "station": "志木駅", "address": "埼玉県志木市本町4-2-25-201", "phone": "090-6002-3751", "source": "企業データベース等の公開情報"}, {"id": "iida", "type": "弁理士", "name": "飯田特許事務所", "person": "飯田幸佑", "city": "志木市", "station": "志木駅", "address": "埼玉県志木市（番地は公開情報で未確認）", "phone": null, "source": "弁理士ポータル（日本弁理士会の公開情報に基づく市別一覧）"}, {"id": "yashiro", "type": "弁理士", "name": "屋代弁理士事務所", "person": "屋代順治郎", "city": "朝霞市", "station": "朝霞駅", "address": "埼玉県朝霞市根岸台（番地は公開情報で未確認）", "phone": null, "source": "学会・セミナー等の公開情報"}, {"id": "itami", "type": "弁理士", "name": "伊丹知的財産事務所", "person": "伊丹辰男", "city": "朝霞市", "station": "朝霞駅", "address": "埼玉県朝霞市（番地は公開情報で未確認）", "phone": null, "source": "弁理士ポータル（日本弁理士会の公開情報に基づく市別一覧）"}, {"id": "kawagoe-pat", "type": "弁理士", "name": "川越特許事務所", "person": "佐藤博幸", "city": "川越市", "station": "川越駅", "address": "埼玉県川越市石原町2-63-26", "phone": null, "source": "弁理士ポータル（日本弁理士会の公開情報に基づく市別一覧）／特許公報"}, {"id": "sakurai", "type": "弁理士", "name": "櫻井特許調査事務所", "person": "櫻井英之助", "city": "川越市", "station": "川越駅", "address": "埼玉県川越市連雀町22-2-1202", "phone": null, "source": "弁理士ポータル（日本弁理士会の公開情報に基づく市別一覧）"}, {"id": "sato-naoyoshi", "type": "弁理士", "name": "佐藤直義特許事務所", "person": "佐藤直義", "city": "新座市", "station": "志木駅", "address": "埼玉県新座市（番地は公開情報で未確認）", "phone": null, "source": "弁理士ポータル（日本弁理士会の公開情報に基づく市別一覧）"}, {"id": "sakado-pat", "type": "弁理士", "name": "坂戸特許事務所", "person": "千葉崇", "city": "坂戸市", "station": "坂戸駅", "address": "埼玉県坂戸市（番地は公開情報で未確認）", "phone": null, "source": "弁理士ポータル（日本弁理士会の公開情報に基づく市別一覧）"}, {"id": "katamura", "type": "社会保険労務士", "name": "片村社会保険労務士事務所", "person": "片村榮博", "city": "朝霞市", "station": "北朝霞駅・朝霞台駅", "address": "埼玉県朝霞市宮戸3-3-30-9", "phone": "048-483-4470", "source": "埼玉SR経営労務センター公開名簿"}, {"id": "shioga", "type": "社会保険労務士", "name": "塩賀社会保険労務事務所", "person": "塩賀光明", "city": "朝霞市", "station": "朝霞台駅", "address": "埼玉県朝霞市本町1-34-1-403", "phone": "048-464-2379", "source": "埼玉SR経営労務センター公開名簿"}, {"id": "waratani", "type": "社会保険労務士", "name": "藁谷社会保険労務士事務所", "person": "藁谷正", "city": "朝霞市", "station": "朝霞台駅", "address": "埼玉県朝霞市三原3-29-10-605", "phone": "048-473-8363", "source": "埼玉SR経営労務センター公開名簿"}, {"id": "yamazaki", "type": "社会保険労務士", "name": "山﨑社労行政事務所", "person": "山﨑操", "city": "朝霞市", "station": "朝霞台駅", "address": "埼玉県朝霞市三原2-32-13-702", "phone": "048-451-3324", "source": "埼玉SR経営労務センター公開名簿"}, {"id": "ishizu", "type": "社会保険労務士", "name": "いしづ社会保険労務士事務所", "person": "石津一民", "city": "志木市", "station": "志木駅", "address": "埼玉県志木市柏町2-14-6", "phone": "048-471-8038", "source": "埼玉SR経営労務センター公開名簿"}, {"id": "links", "type": "社会保険労務士", "name": "社会保険労務士事務所リンクス", "person": "千原智礼", "city": "志木市", "station": "志木駅", "address": "埼玉県志木市本町6-15-6-207", "phone": "048-487-5077", "source": "埼玉SR経営労務センター公開名簿"}, {"id": "sumiyoshi", "type": "社会保険労務士", "name": "住吉社会保険労務士事務所", "person": "住吉紘", "city": "新座市", "station": "志木駅", "address": "埼玉県新座市大和田1-8-22", "phone": "048-481-6956", "source": "埼玉県社会保険労務士会 あさか支部公開名簿"}, {"id": "sr-ai", "type": "社会保険労務士", "name": "社会保険労務士事務所AI", "person": "池田江利", "city": "新座市", "station": "志木駅", "address": "埼玉県新座市東北2-34-2-505", "phone": "048-437-3272", "source": "埼玉SR経営労務センター公開名簿"}, {"id": "nihon-keiei", "type": "社会保険労務士", "name": "日本経営労務行政事務所", "person": "横田浩次郎", "city": "和光市", "station": "和光市駅", "address": "埼玉県和光市白子3-13-64-103", "phone": "048-201-8186", "source": "埼玉SR経営労務センター公開名簿"}, {"id": "shibasaki", "type": "社会保険労務士", "name": "柴﨑労務管理事務所", "person": "柴﨑智紀・柴﨑輝雄", "city": "富士見市", "station": "みずほ台駅", "address": "埼玉県富士見市羽沢3-6-14", "phone": "049-251-8726", "source": "埼玉SR経営労務センター公開名簿"}, {"id": "arakawa", "type": "社会保険労務士", "name": "荒川社会保険労務士診断士事務所", "person": "荒川大地", "city": "ふじみ野市", "station": "上福岡駅", "address": "埼玉県ふじみ野市西1-7-8", "phone": "049-265-5159", "source": "埼玉SR経営労務センター公開名簿"}, {"id": "sakakibara", "type": "社会保険労務士", "name": "榊原社会保険労務士事務所", "person": "榊原和夫", "city": "ふじみ野市", "station": "ふじみ野駅", "address": "埼玉県ふじみ野市亀久保3-13-27", "phone": "049-263-6300", "source": "埼玉SR経営労務センター公開名簿"}, {"id": "nomura", "type": "社会保険労務士", "name": "野村経営労務管理事務所", "person": "野村茂", "city": "ふじみ野市", "station": "ふじみ野駅", "address": "埼玉県ふじみ野市川崎1-4-16", "phone": "049-264-2564", "source": "埼玉SR経営労務センター公開名簿"}, {"id": "yamada-romu", "type": "社会保険労務士", "name": "山田労務経営事務所", "person": "山田哲典", "city": "ふじみ野市", "station": "上福岡駅", "address": "埼玉県ふじみ野市上福岡5-9-16 朝日プラザ104", "phone": "049-264-4094", "source": "埼玉SR経営労務センター公開名簿"}, {"id": "ebita", "type": "社会保険労務士", "name": "海老田社労士事務所", "person": "海老田勲", "city": "川越市", "station": "川越駅", "address": "埼玉県川越市菅原町10-9 サウスヒル川越701", "phone": "049-202-2845", "source": "埼玉県社会保険労務士会 公開検索"}, {"id": "arai", "type": "社会保険労務士", "name": "新井社会保険労務士事務所", "person": "新井弘行", "city": "川越市", "station": "川越駅", "address": "埼玉県川越市清水町10-19", "phone": "049-290-3304", "source": "埼玉県社会保険労務士会 公開検索／埼玉SR経営労務センター公開名簿"}, {"id": "kokubo", "type": "社会保険労務士", "name": "小久保社労士事務所", "person": "小久保ユミ子", "city": "川越市", "station": "霞ヶ関駅", "address": "埼玉県川越市霞ケ関北2-11-2", "phone": "049-231-9534", "source": "埼玉SR経営労務センター公開名簿"}, {"id": "shimano", "type": "社会保険労務士", "name": "島野社会保険労務士事務所", "person": "島野実", "city": "川越市", "station": "川越駅・本川越駅", "address": "埼玉県川越市宮元町55-10", "phone": "049-277-3801", "source": "埼玉県社会保険労務士会 公開検索"}, {"id": "shimizu", "type": "社会保険労務士", "name": "清水社会保険労務士法人", "person": "清水茂雄", "city": "川越市", "station": "新河岸駅", "address": "埼玉県川越市豊田本4-3-15", "phone": "049-242-6440", "source": "埼玉県社会保険労務士会 公開検索"}, {"id": "seyama", "type": "社会保険労務士", "name": "瀬山社会保険労務士事務所", "person": "瀬山晃市", "city": "川越市", "station": "川越駅", "address": "埼玉県川越市旭町1-3-68", "phone": "049-238-8711", "source": "埼玉県社会保険労務士会 公開検索／埼玉SR経営労務センター公開名簿"}, {"id": "taguchi", "type": "社会保険労務士", "name": "田口社会保険労務士事務所", "person": "田口安男", "city": "川越市", "station": "南大塚駅", "address": "埼玉県川越市南大塚4-7-13", "phone": "049-256-7930", "source": "埼玉SR経営労務センター公開名簿"}, {"id": "furukawa", "type": "社会保険労務士", "name": "古川労務管理事務所", "person": "古川温士", "city": "川越市", "station": "川越市駅", "address": "埼玉県川越市上野田町58-1", "phone": "049-243-6587", "source": "電話帳等の公開情報"}, {"id": "ayumi", "type": "社会保険労務士", "name": "あゆみ社会保険労務士事務所", "person": "三島歩", "city": "川越市", "station": "川越駅", "address": "埼玉県川越市東田町21-7（林竜太郎税理士事務所内）", "phone": "049-248-2218", "source": "埼玉県社会保険労務士会 公開検索"}, {"id": "mochida", "type": "社会保険労務士", "name": "持田社会保険労務士事務所", "person": "持田洋三", "city": "川越市", "station": "笠幡駅", "address": "埼玉県川越市かすみ野2-20-4", "phone": "049-232-2818", "source": "埼玉県社会保険労務士会 公開検索"}, {"id": "ishigaki", "type": "社会保険労務士", "name": "石垣りえ社労士事務所", "person": "石垣理恵", "city": "坂戸市", "station": "坂戸駅", "address": "埼玉県坂戸市三光町28-18", "phone": "049-284-8117", "source": "埼玉SR経営労務センター公開名簿"}, {"id": "ikeda-sr", "type": "社会保険労務士", "name": "池田社会保険労務士事務所", "person": "池田知子", "city": "鶴ヶ島市", "station": "若葉駅", "address": "埼玉県鶴ヶ島市藤金835-1-2-105", "phone": "049-287-8222", "source": "埼玉SR経営労務センター公開名簿"}, {"id": "yoko", "type": "社会保険労務士", "name": "ヨーコ社会保険労務士事務所", "person": "木村陽子", "city": "東松山市", "station": "東松山駅", "address": "埼玉県東松山市箭弓町1-6-3", "phone": "0493-22-0106", "source": "埼玉SR経営労務センター公開名簿"}];
+const grid = document.getElementById('grid');
+const count = document.getElementById('count');
+const q = document.getElementById('q');
+let fType = 'すべて', fCity = 'すべて';
+function chips(el, values, get, set){
+  values.forEach(v=>{
+    const b=document.createElement('button'); b.type='button'; b.textContent=v;
+    if(get()===v) b.classList.add('on');
+    b.onclick=()=>{ set(v); render(); };
+    el.appendChild(b);
+  });
+}
+function render(){
+  document.querySelectorAll('#typeChips button').forEach(b=>b.classList.toggle('on', b.textContent===fType));
+  document.querySelectorAll('#cityChips button').forEach(b=>b.classList.toggle('on', b.textContent===fCity));
+  const kw = q.value.trim();
+  const list = OFFICES.filter(o=>{
+    if(fType!=='すべて' && o.type!==fType) return false;
+    if(fCity!=='すべて' && o.city!==fCity) return false;
+    if(kw && !(o.name+o.person+o.city+o.station+o.address).includes(kw)) return false;
+    return true;
+  });
+  count.textContent = list.length + '件の事務所が見つかりました';
+  grid.innerHTML='';
+  list.forEach(o=>{
+    const c=document.createElement('button'); c.type='button'; c.className='card'; c.id='card-'+o.id;
+    c.innerHTML = '<span class="tag"></span><h3></h3><p class="a"></p><p class="s"></p>';
+    c.querySelector('.tag').textContent=o.type;
+    c.querySelector('h3').textContent=o.name;
+    c.querySelector('.a').textContent=o.address;
+    c.querySelector('.s').textContent='最寄り：'+o.station;
+    c.onclick=()=>openDetail(o, true);
+    grid.appendChild(c);
+  });
+}
+const dlg=document.getElementById('dlg');
+function openDetail(o, push){
+  document.getElementById('d-name').textContent=o.name;
+  document.getElementById('d-type').textContent=o.type;
+  document.getElementById('d-person').textContent=o.person||'未確認';
+  document.getElementById('d-address').textContent=o.address;
+  document.getElementById('d-station').textContent=o.station;
+  document.getElementById('d-phone').textContent=o.phone||'未確認';
+  document.getElementById('d-source').textContent=o.source;
+  const tel=document.getElementById('d-tel');
+  if(o.phone){ tel.style.display=''; tel.href='tel:'+o.phone.replace(/-/g,''); } else { tel.style.display='none'; }
+  document.getElementById('d-map').href='https://www.google.com/maps/search/'+encodeURIComponent(o.name+' '+o.address);
+  if(push) history.replaceState(null,'','#'+o.id);
+  dlg.showModal();
+}
+document.getElementById('d-close').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{ if(e.target===dlg) dlg.close(); });
+chips(document.getElementById('typeChips'), ['すべて','弁理士','社会保険労務士'], ()=>fType, v=>fType=v);
+chips(document.getElementById('cityChips'), ['すべて',...new Set(OFFICES.map(o=>o.city))], ()=>fCity, v=>fCity=v);
+q.addEventListener('input', render);
+render();
+if(location.hash){
+  const o = OFFICES.find(x=>x.id===location.hash.slice(1));
+  if(o) openDetail(o, false);
+}
+</script>
+</body>
+</html>
